@@ -284,6 +284,7 @@ footer .ft{padding-top:6px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid rgb(255 255 255 / .1)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.3em;margin-inline-start:-6.8em;color:#a9cbb9;font-size:13px}.stack td:empty{display:none}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.it .tm small{display:block;font-size:11px;letter-spacing:.03em;opacity:.85;line-height:1.1}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -298,6 +299,7 @@ footer .ft{padding-top:6px}
 <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
 <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 5.2a3 3 0 0 1 0 5.6M17.5 13.6A5.5 5.5 0 0 1 20.5 19"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+<symbol id="i-cash" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></symbol>
 <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2v.1"/></symbol>
 <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></symbol>
 <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
@@ -336,6 +338,7 @@ footer .ft{padding-top:6px}
 <div><svg class="ic"><use href="#i-bus"/></svg><dt>Bus</dt><dd>4 of us: BSR Tours, 21 Dec 20:40, drops at Yelahanka ~06:10. 2 friends travel separately and meet us in Bengaluru.</dd></div>
 <div><svg class="ic"><use href="#i-car"/></svg><dt>Car</dt><dd>Zoomcar Renault Triber 2024 automatic, picked up in Singapura</dd></div>
 <div><svg class="ic"><use href="#i-bed"/></svg><dt>Sleep</dt><dd>Airbnb in Chikmagalur (22 &amp; 24 Dec) · Udupi stay (23 Dec), all 6 together</dd></div>
+<div><svg class="ic"><use href="#i-cash"/></svg><dt>Cost</dt><dd>~₹9,600–12,300 each, plus your Airbnb share. <a href="#costs">See costs</a></dd></div>
 <div><svg class="ic"><use href="#i-home"/></svg><dt>Back</dt><dd>Bengaluru north side 18:30–19:30 on 25 Dec, then the overnight bus to Hyderabad</dd></div>
 </dl>
 
@@ -383,9 +386,9 @@ footer .ft{padding-top:6px}
 <p class="small">All 6 at one property. Listed starting prices, not quotes for 23 Dec.</p>
 </div></details>
 
-<details class="more"><summary>Cost per person <span>~₹7,900–10,500 + Airbnb</span></summary><div class="in">
+<details class="more"><summary id="costs">Cost per person <span>~₹9,600–12,300 + Airbnb</span></summary><div class="in">
 <table><thead><tr><th>Item</th><th class="r">Per person</th></tr></thead><tbody id="costRows"></tbody></table>
-<p class="small">Estimates for 6 people, excluding the Airbnb. The rows above add up to ₹7,999–10,449. The car plan includes 1,068 km; the route is ~1,050–1,100 km before detours, and extra km is ₹9/km.</p>
+<p class="small">Estimates for 6 people, excluding the Airbnb. The rows above add up to ₹9,599–12,249. The return bus is an estimate based on the bus there. The car plan includes 1,068 km; the route is ~1,050–1,100 km before detours, and extra km is ₹9/km.</p>
 </div></details>
 </div></section>
 
@@ -444,7 +447,7 @@ const days=[
  items:[
  {t:'03:15',tt:'Wake up',n:'Leave the Airbnb at 03:30 with packed breakfast and snacks.'},
  {t:'05:45',tt:'Netravati check post, Samse',tag:['x','Report 10 min early'],n:'~2–2.5 h on ghat roads. Carry the same original photo ID used for booking.',q:'Samse, Chikmagalur district'},
- {t:'06:00',tt:'Netravati Peak trek',tag:['b','To book'],n:'Until ~12:00. ~12 km round trip, 5–6 h, forest guide mandatory.'},
+ {t:'06:00',tt:'Netravati Peak trek',tag:['b','To book'],n:'Booked slot is 06:00–11:00. ~12 km round trip, 5–6 h, so expect to be back around 11:00–12:00. Forest guide mandatory.'},
  {t:'12:15',tt:'Bath at a Samse homestay',n:'Near the check post. Backup: change in shifts and use a clean washroom in Kalasa.'},
  {t:'13:25',tt:'Horanadu Annapoorneshwari Temple',n:'Darshan and free lunch prasada (about noon–3 PM). Men remove shirts inside; dress modestly.',q:'Annapoorneshwari Temple Horanadu'},
  {t:'14:40',tt:'Kalasa Kalaseshwara Temple',n:'Until 15:10. Closes for a midday break.',q:'Kalaseshwara Temple Kalasa'},
@@ -512,7 +515,7 @@ const book=[
  ['samse','Samse homestay: post-trek bath stop for 6','To arrange']
 ];
 
-const costs=[['Bus from Hyderabad (4 of us)','~₹1,100–1,200'],['Car, Triber automatic','₹2,484'],['Fuel + tolls','₹1,650–2,150'],['Netravati permit','₹500–670'],['Mullayanagiri pass','~₹20'],['Udupi stay','₹450–1,300'],['Hotel Park Lane','₹160–325'],['Samse bath stop','₹85–250'],["St Mary's ferry (optional)",'₹350'],['Food, ~4 days','₹1,200–1,700']];
+const costs=[['Bus to Bengaluru (4 tickets at ₹1,628–1,809, shared by 6)','~₹1,100–1,200'],['Bus back to Hyderabad (all 6, estimate)','~₹1,600–1,800'],['Car, Triber automatic','₹2,484'],['Fuel + tolls','₹1,650–2,150'],['Netravati permit','₹500–670'],['Mullayanagiri pass','~₹20'],['Udupi stay','₹450–1,300'],['Hotel Park Lane','₹160–325'],['Samse bath stop','₹85–250'],["St Mary's ferry (optional)",'₹350'],['Food, ~4 days','₹1,200–1,700']];
 
 const tips=["Elephants move near the Mullayanagiri foothills and on estate roads. Don't drive estate roads at night, and go slow on the dark early drives.",
 "Datta Jayanti: procession in Chikmagalur town on the evening of 22 Dec. Mullayanagiri is closed to tourists until 10 AM on 24 Dec.",
@@ -691,7 +694,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-show],[dat
  if(b.dataset.open){const sec=document.getElementById(b.dataset.open),ds=[...sec.querySelectorAll('.dl details')],open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);b.textContent=open?'Close all notes':'Open all notes';return}
  const [day,i]=b.dataset.show.split(':'),p=stopFor(day,+i),M=mapsList.find(m=>m.host.parentElement.dataset.day===day);if(!M||!p)return;M.mv.scrollIntoView({block:'center'});M.select(p)});
 document.getElementById('extraList').innerHTML=extras.map(e=>`<li${e[0]==='Skip'?' class="sk"':''}><div><small>${esc(e[0])}</small><b>${esc(e[1])}</b><p>${esc(e[2])}</p></div>${e[3]?mapA(e[3],e[1]):''}</li>`).join('');
-document.getElementById('costRows').innerHTML=costs.map(c=>`<tr><td>${esc(c[0])}</td><td class="r">${esc(c[1])}</td></tr>`).join('')+`<tr class="tot"><td>Total + Airbnb share</td><td class="r">~₹7,900–10,500</td></tr>`;
+document.getElementById('costRows').innerHTML=costs.map(c=>`<tr><td>${esc(c[0])}</td><td class="r">${esc(c[1])}</td></tr>`).join('')+`<tr class="tot"><td>Total, plus your Airbnb share</td><td class="r">~₹9,600–12,300</td></tr>`;
 document.getElementById('tipList').innerHTML=tips.map(t=>`<li>${ic('alert')}<span>${esc(t)}</span></li>`).join('');
 document.getElementById('credits').innerHTML='Road lines, distances and drive times: © OpenStreetMap contributors (ODbL), routed with OSRM. Photos and map from Wikimedia Commons, resized and cropped: '+credits.map(c=>`${esc(c[0])} by ${esc(c[1])}, <a href="https://commons.wikimedia.org/wiki/${c[3]}" target="_blank" rel="noopener">${esc(c[2])}</a>`).join('; ')+'.';
 
@@ -743,8 +746,25 @@ document.addEventListener('click',e=>{
  let id=h.slice(i+1);try{id=decodeURIComponent(id)}catch(err){}
  const el=id&&document.getElementById(id);if(!el)return;
  e.preventDefault();
+ const dt=el.closest('details');if(dt)dt.open=true;
  el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 },true);
+</script>
+<script>
+/* Show clock times in 12-hour format (data stays 24-hour for the timing logic) */
+(()=>{
+ const re=/(^|[^\d:])([01]\d|2[0-3]):([0-5]\d)(\s?[AP]M)?(?![\d:])/g;
+ const conv=t=>t.replace(re,(m,pre,h,mm,ap)=>{const H=+h;return pre+(H%12||12)+':'+mm+(ap||(' '+(H<12?'AM':'PM')))});
+ const tm=el=>{if(el.dataset.h12||el.classList.contains('w'))return;const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(el.textContent.trim());if(!m)return;const H=+m[1];el.dataset.h12=1;el.innerHTML=(H%12||12)+':'+m[2]+'<small>'+(H<12?'AM':'PM')+'</small>'};
+ const walk=root=>{
+  if(root.nodeType===3){const p=root.parentNode;if(!p||/^(SCRIPT|STYLE)$/.test(p.nodeName))return;if(p.matches&&p.matches('.it .tm')){tm(p);return}const v=conv(root.nodeValue);if(v!==root.nodeValue)root.nodeValue=v;return}
+  if(root.nodeType!==1||/^(SCRIPT|STYLE)$/.test(root.nodeName))return;
+  root.querySelectorAll&&root.querySelectorAll('.it .tm').forEach(tm);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const list=[];while(n=w.nextNode())list.push(n);list.forEach(walk);
+ };
+ walk(document.body);
+ new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')walk(m.target);else m.addedNodes.forEach(walk)})).observe(document.body,{subtree:true,childList:true,characterData:true});
+})();
 </script>
 </body>
 </html>
