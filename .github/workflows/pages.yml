@@ -1,43 +1,37 @@
-name: Deploy Pages
+name: Decode images
 on:
   push:
     branches: [main]
+    paths:
+      - "b64/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 permissions:
   contents: write
-  pages: write
-  id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
 jobs:
-  build:
+  decode:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Decode base64 images into real JPEGs
         run: |
-          mkdir -p _site/img
-          cp index.html _site/index.html
-          touch _site/.nojekyll
+          mkdir -p img
           for f in b64/*.b64; do
             n=$(basename "$f" .b64)
-            base64 -d "$f" > "_site/img/$n"
+            base64 -d "$f" > "img/$n"
           done
-          ls -la _site _site/img
-          file _site/img/*
-      - uses: actions/configure-pages@v5
-        with:
-          enablement: true
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+          file img/*
+      - name: Commit decoded images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img
+          git diff --cached --quiet && exit 0
+          git commit -m "Decode images to JPEG"
+          git push
+      - name: Try to enable GitHub Pages
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST repos/${{ github.repository }}/pages -f "source[branch]=main" -f "source[path]=/" || gh api repos/${{ github.repository }}/pages || true
