@@ -732,5 +732,19 @@ const tick=()=>{
 tick();setInterval(tick,60000);
 }
 </script>
+<script>
+/* In-page links: scroll with script, so they also work on preview sites that add a <base> tag */
+document.addEventListener('click',e=>{
+ const a=e.target.closest&&e.target.closest('a[href]');
+ if(!a||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const h=a.getAttribute('href')||'',i=h.indexOf('#');if(i<0)return;
+ const pre=h.slice(0,i);
+ if(pre){try{if(new URL(pre,location.href).href.split('#')[0]!==location.href.split('#')[0])return}catch(err){return}}
+ let id=h.slice(i+1);try{id=decodeURIComponent(id)}catch(err){}
+ const el=id&&document.getElementById(id);if(!el)return;
+ e.preventDefault();
+ el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+},true);
+</script>
 </body>
 </html>
