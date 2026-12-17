@@ -287,7 +287,7 @@ footer .ft{padding-top:6px}
 .it .tm small{display:block;font-size:11px;letter-spacing:.03em;opacity:.85;line-height:1.1}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<link rel="stylesheet" href="app.css"></head>
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="upgrade.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="upgrade.js"></script></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
@@ -689,8 +689,8 @@ ${D.chips.map(c=>`<p><b>${esc(c[0])}:</b> ${esc(c[1])}</p>`).join('')}${D.foot?`
 </div>
 </section>`}).join('');
 
-makeMap(document.getElementById('ovMap'),{days:DAYS.map(D=>D.id),chips:true});
-document.querySelectorAll('.dmap').forEach(el=>makeMap(el,{days:[el.dataset.day],small:true}));
+if(!window.L)makeMap(document.getElementById('ovMap'),{days:DAYS.map(D=>D.id),chips:true});
+if(!window.L)document.querySelectorAll('.dmap').forEach(el=>makeMap(el,{days:[el.dataset.day],small:true}));
 const showItem=(day,i)=>{window.selectTripDay?.(day);const li=document.getElementById(day+'-'+i);if(!li)return;li.querySelector('details')?.setAttribute('open','');li.scrollIntoView({block:'center'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-show],[data-open]');if(!b)return;
  if(b.dataset.open){const sec=document.getElementById(b.dataset.open),ds=[...sec.querySelectorAll('.dl details')],open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);b.textContent=open?'Close all notes':'Open all notes';return}
@@ -700,6 +700,7 @@ document.getElementById('costRows').innerHTML=costs.map(c=>`<tr><td>${esc(c[0])}
 document.getElementById('tipList').innerHTML=tips.map(t=>`<li>${ic('alert')}<span>${esc(t)}</span></li>`).join('');
 document.getElementById('credits').innerHTML='Road lines, distances and drive times: © OpenStreetMap contributors (ODbL), routed with OSRM. Photos and map from Wikimedia Commons, resized and cropped: '+credits.map(c=>`${esc(c[0])} by ${esc(c[1])}, <a href="https://commons.wikimedia.org/wiki/${c[3]}" target="_blank" rel="noopener">${esc(c[2])}</a>`).join('; ')+'.';
 
+window.tripUpgrade?.({days,extras,allStops,RT,IMG,DC,num,mapsList,showItem});
 const KEY='ckm-trip-book-v1';let saved={};
 try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
 const ck=document.getElementById('ck');
