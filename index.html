@@ -583,7 +583,7 @@ function makeMap(host,opt){
  let raf=0;const draw=()=>{raf=0;stg.style.transform=`translate(${M.x}px,${M.y}px) scale(${M.s})`;
   stg.querySelectorAll('g').forEach(g=>g.classList.toggle('off',M.day!=='all'&&g.dataset.d!==M.day));
   const W=vw(),H=vh(),list=stops(),placed=[],out=[],ord=[...list].sort((a,b)=>(b===M.sel)-(a===M.sel)||group(b).length-group(a).length);
-  const boxes=[[W-190,H-58,W,H]];let h='';
+  const boxes=[[W-190,H-58,W,H]];if(hint&&hint.offsetWidth)boxes.push([hint.offsetLeft-4,hint.offsetTop-4,hint.offsetLeft+hint.offsetWidth+4,hint.offsetTop+hint.offsetHeight+4]);let h='';
   const vis=[];
   for(const p of ord){const x=M.x+p.xy[0]*M.s,y=M.y+p.xy[1]*M.s;
    if(x<-10||y<-10||x>W+10||y>H+10){const nm=p.lo>77?'Bengaluru':p.name;if(!out.some(o=>o.nm===nm||Math.hypot(o.x-x,o.y-y)<60*M.s+30))out.push({p,x,y,nm})}else vis.push({p,x,y})}
@@ -591,8 +591,13 @@ function makeMap(host,opt){
   out.forEach(o=>{const lw=o.nm.length*7+40,lh=36,dir=o.x>W?'→':o.x<0?'←':o.y<0?'↑':'↓';
    const lx=o.x>W?W-lw-8:o.x<0?8:Math.min(W-lw-8,Math.max(8,o.x-lw/2)),y0=Math.min(H-lh-8,Math.max(8,o.y-lh/2));
    const free=ly=>![...boxes,...obst].some(b=>lx<b[2]&&lx+lw>b[0]&&ly<b[3]&&ly+lh>b[1]);
-   let ly=y0;for(let n=1;n<12&&!free(ly);n++){const a=y0+Math.ceil(n/2)*(n%2?1:-1)*22;if(a>=8&&a<=H-lh-8)ly=a}
-   boxes.push([lx,ly,lx+lw,ly+lh]);
+   /* edge labels: search along the edge for a free slot; if none, drop the label rather than overlap */
+   const horiz=o.x>=0&&o.x<=W;
+   let ly=null;
+   if(!horiz){for(let n=0;n<40&&ly===null;n++){const a=y0+(n?(Math.ceil(n/2)*(n%2?1:-1)*(lh+4)):0);if(a>=8&&a<=H-lh-8&&free(a))ly=a}}
+   else{for(let n=0;n<40&&ly===null;n++){const a=8+n*(lh+4);if(a<=H-lh-8&&free(a))ly=a}}
+   if(ly===null)return;
+   boxes.push([lx,ly-2,lx+lw,ly+lh+2]);
    h+=`<button type="button" class="eg" style="transform:translate(${lx}px,${ly}px)" data-i="${allStops.indexOf(o.p)}" aria-label="Show ${esc(o.nm)}">${dir==='←'?dir+' ':''}${esc(o.nm)}${dir!=='←'?' '+dir:''}</button>`});
   for(const {p,x,y} of vis){
    const hit=placed.some(q=>Math.abs(q.x-x)<26&&Math.abs(q.y-y)<26);
@@ -600,10 +605,10 @@ function makeMap(host,opt){
    const dot=hit&&p!==M.sel;
    h+=`<button type="button" class="pn${dot?' dot':''}${p===M.sel?' sel':''}" style="--c:${col(p)};transform:translate(${x}px,${y}px)${p===M.sel?' scale(1.25)':''}" data-i="${allStops.indexOf(p)}" aria-label="${esc(p.name)}">${M.day==='all'?'':num(p)}</button>`;
    if(!dot){const lw=p.name.length*7.3+18,lh=24;
-    for(const [lx,ly] of [[x+19,y-12],[x-19-lw,y-12],[x-lw/2,y-44],[x-lw/2,y+20]]){const r=[lx,ly,lx+lw,ly+lh];
+    for(const [lx,ly] of [[x+19,y-12],[x-19-lw,y-12],[x-lw/2,y-44],[x-lw/2,y+20],[x+14,y-42],[x-14-lw,y-42],[x+14,y+18],[x-14-lw,y+18],[x-lw/2,y-66],[x-lw/2,y+42]]){const r=[lx,ly,lx+lw,ly+lh];
      if(r[0]<4||r[2]>W-4||r[1]<4||r[3]>H-4)continue;
      if(boxes.some(b=>r[0]<b[2]&&r[2]>b[0]&&r[1]<b[3]&&r[3]>b[1]))continue;
-     if(group(p).length<2&&vis.some(v=>v.p!==p&&v.x>r[0]-8&&v.x<r[2]+8&&v.y>r[1]-8&&v.y<r[3]+8))continue;
+     if(vis.some(v=>v.p!==p&&v.x>r[0]-17&&v.x<r[2]+17&&v.y>r[1]-17&&v.y<r[3]+17))continue;
      boxes.push(r);h+=`<span class="lb" style="transform:translate(${lx}px,${ly}px)">${esc(p.name)}</span>`;break}}
   }
   pl.innerHTML=h;};
