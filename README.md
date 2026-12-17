@@ -1,2 +1,2 @@
-# chikmagalur-trip-2026
-Chikmagalur road trip plan, 21–26 Dec 2026
+# The Karnataka Escape
+Upload the contents of this folder to your GitHub repository and enable Pages from main / root. Existing photos, credits, itinerary and booking data are retained. Map pins now use original destination coordinates rather than snapped road waypoints; these are approximate and not independently verified. Booking, packing and expense data are local to each browser. No backend or offline service worker is included. Confirm exact entrances, accommodation, transport and current availability before travel.

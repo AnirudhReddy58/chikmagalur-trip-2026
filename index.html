@@ -287,7 +287,7 @@ footer .ft{padding-top:6px}
 .it .tm small{display:block;font-size:11px;letter-spacing:.03em;opacity:.85;line-height:1.1}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-</head>
+<link rel="stylesheet" href="app.css"></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
@@ -312,7 +312,7 @@ footer .ft{padding-top:6px}
 <img src="img/hero.jpg" alt="Misty green grasslands in Kudremukh National Park" fetchpriority="high">
 <div class="wrap">
 <p class="kick">Friends' road trip · Karnataka</p>
-<h1>Chikmagalur, Kudremukh &amp; Udupi</h1>
+<h1>The Karnataka Escape</h1><p>Chikmagalur · Kudremukh · Udupi</p>
 <p class="meta"><span><svg class="ic"><use href="#i-cal"/></svg>Mon 21 – Sat 26 Dec 2026</span><span><svg class="ic"><use href="#i-people"/></svg>6 of us</span></p>
 </div>
 <span class="cr">Photo: Manu gangadhar · CC BY-SA 4.0</span>
@@ -321,9 +321,9 @@ footer .ft{padding-top:6px}
 <ol class="stops"><li class="k">Hyderabad</li><li>Bengaluru</li><li>Belur</li><li class="k">Chikmagalur</li><li class="k">Kudremukh</li><li class="k">Udupi</li><li>Chikmagalur</li><li>Bengaluru</li></ol>
 </div></div>
 
-<main>
+<main id="home">
 <div class="wrap">
-<p class="dek">Overnight bus to Bengaluru, a self-drive automatic through the Hoysala temples and coffee hills, the Netravati trek, the Udupi coast, and Mullayanagiri at sunrise on Christmas morning.</p>
+<div class="summary-grid"><div>Estimated per person<strong>₹9.6–12.3k</strong><small>Excluding Airbnb</small></div><div>Departure<strong>21 Dec</strong><small>8:40 PM</small></div></div><div id="quick" class="quick"></div><p class="dek">Overnight bus to Bengaluru, a self-drive automatic through the Hoysala temples and coffee hills, the Netravati trek, the Udupi coast, and Mullayanagiri at sunrise on Christmas morning.</p>
 
 <div class="now" id="now" aria-live="polite">
 <p class="lab"><i></i><span id="nowLab">Trip plan</span></p>
@@ -347,7 +347,7 @@ footer .ft{padding-top:6px}
 
 <nav aria-label="Sections"><div class="wrap" id="nav"></div></nav>
 
-<div id="days"></div>
+<div class="wrap" id="plan"><h2>Your journey</h2><div id="dateTabs"></div></div><div id="days"></div>
 
 <section class="bk" id="book"><div class="wrap">
 <h2>To book</h2>
@@ -401,12 +401,12 @@ footer .ft{padding-top:6px}
 </div></details>
 </section>
 
-<section class="sec" id="tips">
+<section class="sec" id="packing"><h2>Packing checklist</h2><p class="small">Saved on this device only.</p><div id="packList"></div></section><section class="sec" id="expenses"><h2>Group expenses</h2><p class="small">Equal split among six; saved on this device only.</p><div id="expenseApp"></div></section><section class="sec" id="tips">
 <h2 class="sh">Good to know</h2>
 <ul class="tips" id="tipList"></ul>
 </section>
 </div>
-</main>
+</main><div id="bottomNav" aria-label="Main navigation"></div><button id="themeToggle" aria-label="Switch theme">◐</button>
 
 <footer>
 <div class="fp"><img src="img/sunset.jpg" alt="Sunset over the sea at St Mary's Island, Udupi" loading="lazy"><span class="cr">Photo: Mohammedmuzammilwiki · CC BY-SA 3.0</span><b><span class="wrap" style="display:block">Have a great trip.</span></b></div>
@@ -486,7 +486,8 @@ const days=[
  {t:'12:30',tt:'Leave for Bengaluru',n:'~250 km, 5.5–6.5 h with a food and fuel break.'},
  {t:'13:45',tt:'Lunch stop on the highway',n:"Hassan side, if we didn't eat in town."},
  {t:'18:30',tt:'Bengaluru, north side',n:'By 19:30. Return the car in Singapura.'},
- {t:'Night',at:'21:30',tt:'Overnight bus to Hyderabad',tag:['b','To book'],n:'Departure around 21:30–23:00. Arrive Hyderabad on the morning of Sat 26 Dec.'}]}
+ {t:'Night',at:'21:30',tt:'Overnight bus to Hyderabad',tag:['b','To book'],n:'Departure around 21:30–23:00. Arrive Hyderabad on the morning of Sat 26 Dec.'}]},
+{id:"day26",d:26,dow:"Sat",title:"Back home",chips:[],items:[{t:"Morning",tt:"Arrive in Hyderabad",n:"Exact arrival depends on return bus booking."}]}
 ];
 
 const extras=[
@@ -531,7 +532,7 @@ const photos={
  day25:{src:'img/mullay.jpg',cap:'Mullayanagiri',by:'Anvesh1103 · CC BY-SA 4.0'}
 };
 const facts={
- day21:[['bus','20:40 · Volvo AC sleeper'],['people','4 of us; 2 join in Bengaluru']],
+ day26:[['home','Arrival time pending']],day21:[['bus','20:40 · Volvo AC sleeper'],['people','4 of us; 2 join in Bengaluru']],
  day22:[['car','~310 km'],['bed','Airbnb, Chikmagalur']],
  day23:[['car','~200 km, mostly ghat roads'],['fuel','Fill up before the ghats',1],['bed','Udupi']],
  day24:[['car','~230 km via Agumbe ghat'],['bed','Airbnb, Chikmagalur']],
@@ -551,8 +552,8 @@ const DAYS=days.filter(D=>STOPS[D.id]);
 const dayOf=id=>days.find(D=>D.id===id);
 const allStops=[];DAYS.forEach(D=>{let k=0,j=0;const R=RT[D.id],line=STOPS[D.id].filter(p=>p[4]!==2&&p[4]!==3);STOPS[D.id].forEach(p=>{
  if(p[4]===3){allStops.push({day:D.id,k:-1,boat:true,name:p[0],la:p[1],lo:p[2],items:p[3],xy:PX(p[1],p[2]),leg:null,from:line[j-1][0],q:p[0]+' Udupi'});return}
- if(p[4]===2){const w=RT.kaup.w[1];allStops.push({day:D.id,k:-1,alt:true,name:p[0],la:w[0],lo:w[1],items:p[3],xy:PX(w[0],w[1]),leg:RT.kaup.l[0],from:line[1][0]});return}
- const i=j++,w=R.w[i],hb=i>0&&line[i-1][4]===1;if(p[4]!==1)allStops.push({day:D.id,k:k++,name:p[0],la:w[0],lo:w[1],items:p[3],xy:PX(w[0],w[1]),leg:i?R.l[i-1]:null,from:i?line[i-1][0]:null,back:hb?{to:line[i-1][0],leg:R.l[i-2]}:null})})});
+ if(p[4]===2){const w=RT.kaup.w[1];allStops.push({day:D.id,k:-1,alt:true,name:p[0],la:p[1],lo:p[2],items:p[3],xy:PX(p[1],p[2]),leg:RT.kaup.l[0],from:line[1][0]});return}
+ const i=j++,w=R.w[i],hb=i>0&&line[i-1][4]===1;if(p[4]!==1)allStops.push({day:D.id,k:k++,name:p[0],la:p[1],lo:p[2],items:p[3],xy:PX(p[1],p[2]),leg:i?R.l[i-1]:null,from:i?line[i-1][0]:null,back:hb?{to:line[i-1][0],leg:R.l[i-2]}:null})})});
 const dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');
 const legTxt=l=>`${l[0]} km · about ${dur(l[1])}`;
 const nStops=d=>allStops.filter(p=>p.day===d&&!p.alt&&!p.boat).length;
@@ -620,7 +621,7 @@ function makeMap(host,opt){
   const q=p.q||(its.find(it=>it.q)||{}).q||p.name+', Karnataka';
   const L=stops(),pos=L.indexOf(p)+1;
   sh.hidden=false;sh.style.setProperty('--c',col(p));
-  sh.innerHTML=`<p class="sd"><i></i>${G.length>1?`${G.length} days · place ${pos} of ${L.length}`:M.day==='all'?`${esc(D.dow)} ${D.d} Dec · place ${pos} of ${L.length}`:p.alt?`${esc(D.dow)} ${D.d} Dec · alternative stop`:p.boat?`${esc(D.dow)} ${D.d} Dec · boat trip`:`${esc(D.dow)} ${D.d} Dec · stop ${p.k+1} of ${nStops(p.day)}`}</p><h3>${esc(p.name)}</h3>${G.length===1&&p.leg?`<p class="lgx">From ${esc(p.from)}: ${legTxt(p.leg)}</p>`:p.boat?`<p class="lgx">By boat from ${esc(p.from)}</p>`:''}
+  sh.innerHTML=`<p class="sd"><i></i>${G.length>1?`${G.length} days · place ${pos} of ${L.length}`:M.day==='all'?`${esc(D.dow)} ${D.d} Dec · place ${pos} of ${L.length}`:p.alt?`${esc(D.dow)} ${D.d} Dec · alternative stop`:p.boat?`${esc(D.dow)} ${D.d} Dec · boat trip`:`${esc(D.dow)} ${D.d} Dec · stop ${p.k+1} of ${nStops(p.day)}`}</p><h3>${esc(p.name)}</h3><p class="small">Approximate pin; confirm exact access before travel.</p>${G.length===1&&p.leg?`<p class="lgx">From ${esc(p.from)}: ${legTxt(p.leg)}</p>`:p.boat?`<p class="lgx">By boat from ${esc(p.from)}</p>`:''}
 <div class="nv"><button type="button" data-a="prev" aria-label="Previous stop">‹</button><button type="button" data-a="next" aria-label="Next stop">›</button></div>
 <ul>${G.map(g=>{const GD=dayOf(g.day);return (G.length>1?`<li class="gd" style="--c:${DC[g.day]}"><i></i>${esc(GD.dow)} ${GD.d} Dec</li>`:'')+g.items.map(i=>{const it=GD.items[i];return `<li><b>${esc(it.t)}</b><span>${esc(it.tt)}</span></li>`}).join('')}).join('')}</ul>
 <div class="row"><a class="btn pri" href="${esc(gm(q))}" target="_blank" rel="noopener">${ic('pin')}Google Maps</a>${p.items.length?'<button type="button" class="btn" data-a="plan">See in plan</button>':''}</div>`;};
@@ -690,7 +691,7 @@ ${D.chips.map(c=>`<p><b>${esc(c[0])}:</b> ${esc(c[1])}</p>`).join('')}${D.foot?`
 
 makeMap(document.getElementById('ovMap'),{days:DAYS.map(D=>D.id),chips:true});
 document.querySelectorAll('.dmap').forEach(el=>makeMap(el,{days:[el.dataset.day],small:true}));
-const showItem=(day,i)=>{const li=document.getElementById(day+'-'+i);if(!li)return;li.querySelector('details')?.setAttribute('open','');li.scrollIntoView({block:'center'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash')};
+const showItem=(day,i)=>{window.selectTripDay?.(day);const li=document.getElementById(day+'-'+i);if(!li)return;li.querySelector('details')?.setAttribute('open','');li.scrollIntoView({block:'center'});li.classList.remove('flash');void li.offsetWidth;li.classList.add('flash')};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-show],[data-open]');if(!b)return;
  if(b.dataset.open){const sec=document.getElementById(b.dataset.open),ds=[...sec.querySelectorAll('.dl details')],open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);b.textContent=open?'Close all notes':'Open all notes';return}
  const [day,i]=b.dataset.show.split(':'),p=stopFor(day,+i),M=mapsList.find(m=>m.host.parentElement.dataset.day===day);if(!M||!p)return;M.mv.scrollIntoView({block:'center'});M.select(p)});
@@ -729,7 +730,7 @@ const tick=()=>{
  flat.forEach((f,k)=>{if(k<ci)$(f.D.id+'-'+f.i)?.classList.add('past')});
  const c=flat[ci],n=flat[ci+1];
  if(c){$(c.D.id+'-'+c.i)?.classList.add('cur');
-  $('nowLab').textContent=`Now · ${c.D.dow} ${c.D.d} Dec · ${isT(c.it.t)?c.it.t:c.it.t.toLowerCase()}`;$('nowBig').textContent=c.it.tt;$('nowSub').textContent=c.it.n||'';
+  $('nowLab').textContent=`Scheduled · ${c.D.dow} ${c.D.d} Dec · ${isT(c.it.t)?c.it.t:c.it.t.toLowerCase()}`;$('nowBig').textContent=c.it.tt;$('nowSub').textContent=c.it.n||'';
   $('nowBtns').innerHTML=(c.it.q?`<a class="btn pri" href="${esc(gm(c.it.q))}" target="_blank" rel="noopener">${ic('pin')}Open in Maps</a>`:'')+`<a class="btn" href="#${c.D.id}-${c.i}">Show in plan</a>`;}
  $('nowNext').innerHTML=n?`<div class="nx"><span>Next in ${esc(fmt(n.ms-now))}</span><span><b>${esc(n.it.t)}</b> ${esc(n.it.tt)}</span></div>`:'';
 };
@@ -745,7 +746,7 @@ document.addEventListener('click',e=>{
  const pre=h.slice(0,i);
  if(pre){try{if(new URL(pre,location.href).href.split('#')[0]!==location.href.split('#')[0])return}catch(err){return}}
  let id=h.slice(i+1);try{id=decodeURIComponent(id)}catch(err){}
- const el=id&&document.getElementById(id);if(!el)return;
+ const el=id&&document.getElementById(id);if(!el)return;const day=el.closest(".day");if(day)window.selectTripDay?.(day.id);
  e.preventDefault();
  const dt=el.closest('details');if(dt)dt.open=true;
  el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
@@ -767,5 +768,5 @@ document.addEventListener('click',e=>{
  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')walk(m.target);else m.addedNodes.forEach(walk)})).observe(document.body,{subtree:true,childList:true,characterData:true});
 })();
 </script>
-</body>
+<script src="app.js"></script></body>
 </html>
