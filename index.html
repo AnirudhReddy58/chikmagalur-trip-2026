@@ -342,7 +342,7 @@ footer .ft{padding-top:6px}
 <div><svg class="ic"><use href="#i-home"/></svg><dt>Back</dt><dd>Bengaluru north side 18:30–19:30 on 25 Dec, then the overnight bus to Hyderabad</dd></div>
 </dl>
 
-<section class="ovw" id="route"><h2>The map</h2><p class="small" style="font-size:15px">Pick a day, then tap a pin. Pinch or use the buttons to zoom.</p><div id="ovMap"></div></section>
+<section class="ovw" id="route"><h2>The map</h2><p class="small" style="font-size:15px">Pick a day, then tap a pin. Pinch or use the buttons to zoom.</p><div id="ovMap"></div><div id="accessDirectory"></div></section>
 </div>
 
 <nav aria-label="Sections"><div class="wrap" id="nav"></div></nav>
@@ -541,9 +541,9 @@ const facts={
 const DC={day22:'#b45309',day23:'#15803d',day24:'#6d28d9',day25:'#9f1239'};
 const C=[13.3153,75.7754],BLR=[13.083,77.553];
 const STOPS={
- day22:[['Yelahanka, Bengaluru',13.130,77.603,[0,1,5,6]],['Belur',13.1623,75.8606,[7,8]],['Yagachi Dam',13.180,75.890,[9]],['Halebidu',13.213,75.994,[10,11]],['Chikmagalur',...C,[12,13]]],
- day23:[['Chikmagalur',...C,[0]],['Samse · Netravati',13.213,75.236,[1,2,3]],['Horanadu',13.263,75.333,[4]],['Kalasa',13.232,75.354,[5]],['Karkala',13.213,74.995,[6]],['Udupi',13.341,74.747,[7,8,9]]],
- day24:[['Udupi',13.341,74.747,[0,1,2,3]],['Malpe Beach',13.353,74.700,[4,6,7]],["St Mary's Island",13.3795,74.6730,[4],3],['Kaup (alternative)',13.228,74.745,[5],2],['Agumbe',13.503,75.093,[8]],['Sringeri',13.417,75.252,[9]],['Chikmagalur',...C,[10,12]],['Hirekolale Lake',13.335,75.680,[11]]],
+ day22:[['Yelahanka, Bengaluru',13.130,77.603,[0,1,5,6]],['Chennakeshava Temple area, Belur',13.1623,75.8606,[7,8]],['Yagachi Dam',13.180,75.890,[9]],['Hoysaleswara Temple area, Halebidu',13.213,75.994,[10,11]],['Chikmagalur',...C,[12,13]]],
+ day23:[['Chikmagalur',...C,[0]],['Samse · Netravati',13.213,75.236,[1,2,3]],['Annapoorneshwari Temple area',13.263,75.333,[4]],['Kalaseshwara Temple area',13.232,75.354,[5]],['Karkala Gommateshwara area',13.213,74.995,[6]],['Udupi',13.341,74.747,[7,8,9]]],
+ day24:[['Udupi',13.341,74.747,[0,1,2,3]],['Malpe Beach',13.353,74.700,[4,6,7]],["St Mary's Island",13.3795,74.6730,[4],3],['Kaup (alternative)',13.228,74.745,[5],2],['Agumbe',13.503,75.093,[8]],['Sharadamba Temple area, Sringeri',13.417,75.252,[9]],['Chikmagalur',...C,[10,12]],['Hirekolale Lake',13.335,75.680,[11]]],
  day25:[['Chikmagalur',...C,[0,1,5,6,7]],['Mullayanagiri',13.390,75.721,[2]],['Baba Budangiri (option)',13.425,75.758,[3]],['Jhari Falls (option)',13.4236,75.741,[4]],['Chikmagalur',...C,[],1],['Bengaluru, north side',...BLR,[9,10]]]
 };
 const IMG={src:'img/map-hi.jpg',w:2749,h:811,b:[13.85029,12.79985,74.34975,77.90054]};
@@ -568,7 +568,7 @@ function makeMap(host,opt){
 <div class="pl"></div>
 <div class="ctl"><button type="button" data-a="in" aria-label="Zoom in">+</button><button type="button" data-a="out" aria-label="Zoom out">−</button><button type="button" data-a="fit" aria-label="Show the whole day">${ic('fit')}</button><button type="button" data-a="full" aria-label="Full screen">${ic('expand')}</button></div>
 <span class="hint">Pinch to zoom · tap a pin</span></div>
-<div class="sl"></div><p class="mapn">Numbers follow the day's order${ds.some(d=>STOPS[d].some(p=>p[4]===2))?', A is an alternative':''}${ds.some(d=>STOPS[d].some(p=>p[4]===3))?', and B is a boat trip':''}. Lines follow the roads. Drive times come from OpenStreetMap road data, and ghat roads often take longer.</p>
+<div class="sl"></div><p class="mapn">Numbers follow the day's order${ds.some(d=>STOPS[d].some(p=>p[4]===2))?', A is an alternative':''}${ds.some(d=>STOPS[d].some(p=>p[4]===3))?', and B is a boat trip':''}. Existing road lines and times are regional estimates, not verified entrance-to-entrance directions. Use the access-point directory below for navigation.</p>
 <div class="sheet" hidden></div></div>`;
  const mx=host.firstElementChild,slEl=mx.querySelector('.sl'),mv=mx.querySelector('.mv'),stg=mx.querySelector('.stg'),pl=mx.querySelector('.pl'),sh=mx.querySelector('.sheet'),hint=mx.querySelector('.hint');
  const M={s:.2,x:0,y:0,day:opt.chips?'all':ds[0],sel:null,host:mx,mv};
@@ -576,7 +576,7 @@ function makeMap(host,opt){
  const group=p=>M.day==='all'?allStops.filter(q=>ds.includes(q.day)&&q.name===p.name):[p];
  const col=p=>group(p).length>1?'#103828':DC[p.day];
  const vw=()=>mv.clientWidth,vh=()=>mv.clientHeight;
- const minS=()=>mx.classList.contains('full')?Math.min(vw()/IMG.w,vh()/IMG.h):Math.max(vw()/IMG.w,vh()/IMG.h),maxS=()=>Math.max(2.2,minS()*2);
+ const minS=()=>mx.classList.contains('full')?Math.min(vw()/IMG.w,vh()/IMG.h):Math.min(vw()/IMG.w,vh()/IMG.h),maxS=()=>Math.max(2.2,minS()*2);
  const clampS=v=>Math.min(maxS(),Math.max(minS(),v));
  const clampXY=()=>{const w=IMG.w*M.s,h=IMG.h*M.s,W=vw(),H=vh();
   M.x=w<W?(W-w)/2:Math.min(W*.25,Math.max(W*.75-w,M.x));M.y=h<H?(H-h)/2:Math.min(H*.25,Math.max(H*.75-h,M.y));};
@@ -611,17 +611,17 @@ function makeMap(host,opt){
  let anim=0;const go=(s,x,y,ms=450)=>{cancelAnimationFrame(anim);const s0=M.s,x0=M.x,y0=M.y,t0=performance.now();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)ms=0;
   const st=t=>{const k=ms?Math.min(1,(t-t0)/ms):1,e=1-(1-k)**3;M.s=s0+(s-s0)*e;M.x=x0+(x-x0)*e;M.y=y0+(y-y0)*e;clampXY();draw();if(k<1)anim=requestAnimationFrame(st)};anim=requestAnimationFrame(st)};
- const fit=(ms)=>{const L=stops().filter(p=>p.lo<77||M.day!=='all'&&stops().every(q=>q.lo>=77));const xs=L.map(p=>p.xy[0]),ys=L.map(p=>p.xy[1]);
+ const fit=(ms)=>{const L=stops();const xs=L.map(p=>p.xy[0]),ys=L.map(p=>p.xy[1]);
   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),px=Math.min(56,vw()*.1),py=64;
   const s=clampS(Math.min((vw()-px*2)/Math.max(x1-x0,1),(vh()-py*2)/Math.max(y1-y0,1)));
   go(s,vw()/2-(x0+x1)/2*s,vh()/2-(y0+y1)/2*s,ms)};
  const zoomAt=(f,cx=vw()/2,cy=vh()/2)=>{const s=clampS(M.s*f),k=s/M.s;go(s,cx-(cx-M.x)*k,cy-(cy-M.y)*k,250)};
  const center=p=>{const s=Math.max(M.s,Math.min(maxS(),.9));go(s,vw()/2-p.xy[0]*s,vh()*.5-p.xy[1]*s)};
  const sheet=()=>{const p=M.sel;if(!p){sh.hidden=true;return}const G=group(p),D=dayOf(p.day),its=G.flatMap(g=>g.items.map(i=>dayOf(g.day).items[i]));
-  const q=p.q||(its.find(it=>it.q)||{}).q||p.name+', Karnataka';
+  const q=p.q||p.name+', Karnataka';
   const L=stops(),pos=L.indexOf(p)+1;
   sh.hidden=false;sh.style.setProperty('--c',col(p));
-  sh.innerHTML=`<p class="sd"><i></i>${G.length>1?`${G.length} days · place ${pos} of ${L.length}`:M.day==='all'?`${esc(D.dow)} ${D.d} Dec · place ${pos} of ${L.length}`:p.alt?`${esc(D.dow)} ${D.d} Dec · alternative stop`:p.boat?`${esc(D.dow)} ${D.d} Dec · boat trip`:`${esc(D.dow)} ${D.d} Dec · stop ${p.k+1} of ${nStops(p.day)}`}</p><h3>${esc(p.name)}</h3><p class="small">Approximate pin; confirm exact access before travel.</p>${G.length===1&&p.leg?`<p class="lgx">From ${esc(p.from)}: ${legTxt(p.leg)}</p>`:p.boat?`<p class="lgx">By boat from ${esc(p.from)}</p>`:''}
+  sh.innerHTML=`<p class="sd"><i></i>${G.length>1?`${G.length} days · place ${pos} of ${L.length}`:M.day==='all'?`${esc(D.dow)} ${D.d} Dec · place ${pos} of ${L.length}`:p.alt?`${esc(D.dow)} ${D.d} Dec · alternative stop`:p.boat?`${esc(D.dow)} ${D.d} Dec · boat trip`:`${esc(D.dow)} ${D.d} Dec · stop ${p.k+1} of ${nStops(p.day)}`}</p><h3>${esc(p.name)}</h3><p class="small">Regional reference pin — not a verified entrance. Use the access-point directory for individual destinations.</p>${G.length===1&&p.leg?`<p class="lgx">From ${esc(p.from)}: ${legTxt(p.leg)}</p>`:p.boat?`<p class="lgx">By boat from ${esc(p.from)}</p>`:''}
 <div class="nv"><button type="button" data-a="prev" aria-label="Previous stop">‹</button><button type="button" data-a="next" aria-label="Next stop">›</button></div>
 <ul>${G.map(g=>{const GD=dayOf(g.day);return (G.length>1?`<li class="gd" style="--c:${DC[g.day]}"><i></i>${esc(GD.dow)} ${GD.d} Dec</li>`:'')+g.items.map(i=>{const it=GD.items[i];return `<li><b>${esc(it.t)}</b><span>${esc(it.tt)}</span></li>`}).join('')}).join('')}</ul>
 <div class="row"><a class="btn pri" href="${esc(gm(q))}" target="_blank" rel="noopener">${ic('pin')}Google Maps</a>${p.items.length?'<button type="button" class="btn" data-a="plan">See in plan</button>':''}</div>`;};
