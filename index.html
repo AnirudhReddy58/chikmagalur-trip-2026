@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Friends' road trip, 21–26 Dec 2026: Bengaluru, Belur, Halebidu, Chikmagalur, the Netravati trek, Horanadu, Karkala, Udupi, Sringeri and Mullayanagiri. Day-by-day plan, maps and booking list.">
 <meta name="theme-color" content="#103828">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chikmagalur">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛰️</text></svg>">
 <title>Chikmagalur road trip</title>
 <meta name="claude:search" content="A magazine-style, phone-first itinerary for a six-day friends' road trip through Chikmagalur, Kudremukh and Udupi in Karnataka. It shows what is happening now and next, a large photo and a zoomable map for each day with numbered stops, road routes and the distance and drive time between stops, above a clean timeline with tap-to-open notes, a booking checklist, and folded sections for stays, costs and extra places. Deep coffee-hill greens, white space and a marigold accent, in light and dark. Also called a travel plan, trip schedule or travel guide.">
@@ -287,7 +293,17 @@ footer .ft{padding-top:6px}
 .it .tm small{display:block;font-size:11px;letter-spacing:.03em;opacity:.85;line-height:1.1}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="upgrade.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="upgrade.js"></script></head>
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><link rel="stylesheet" href="upgrade.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="upgrade.js"></script><style id="pwa-style">
+#installCard{margin:22px auto;max-width:684px;width:calc(100% - 36px);display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--soft);font:14px/1.4 var(--sans);color:var(--ink)}
+#installCard[hidden]{display:none}
+#installCard img{width:40px;height:40px;border-radius:10px;flex:none}
+#installCard .it-txt{flex:1;min-width:0}
+#installCard .it-txt b{display:block;font-size:14px}
+#installCard .it-txt span{display:block;font-size:12.5px;color:var(--mut)}
+#installCard .it-go{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:12px;background:var(--forest);color:#fff;font:600 14px var(--sans);cursor:pointer}
+#installCard .it-x{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:20px;line-height:1;cursor:pointer}
+</style>
+</head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
@@ -408,6 +424,12 @@ footer .ft{padding-top:6px}
 </div>
 </main><div id="bottomNav" aria-label="Main navigation"></div><button id="themeToggle" aria-label="Switch theme">◐</button>
 
+<aside id="installCard" hidden aria-label="Install this trip plan as an app">
+<img src="icons/icon-192.png" alt="" width="40" height="40">
+<div class="it-txt"><b>Install this trip plan</b><span id="installHint">Keep it on your home screen and open it offline on the trip.</span></div>
+<button type="button" class="it-go" id="installGo" hidden>Install</button>
+<button type="button" class="it-x" id="installX" aria-label="Dismiss">&times;</button>
+</aside>
 <footer>
 <div class="fp"><img src="img/sunset.jpg" alt="Sunset over the sea at St Mary's Island, Udupi" loading="lazy"><span class="cr">Photo: Mohammedmuzammilwiki · CC BY-SA 3.0</span><b><span class="wrap" style="display:block">Have a great trip.</span></b></div>
 <div class="wrap ft">
@@ -774,5 +796,45 @@ document.addEventListener('click',e=>{
  new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')walk(m.target);else m.addedNodes.forEach(walk)})).observe(document.body,{subtree:true,childList:true,characterData:true});
 })();
 </script>
-<script src="app.js"></script></body>
+<script src="app.js"></script><script>
+(function(){
+  var host=location.hostname;
+  var okHost=/(^|\.)github\.io$/.test(host)||host==='localhost'||host==='127.0.0.1';
+  if(okHost&&'serviceWorker' in navigator&&window.isSecureContext){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+  var card=document.getElementById('installCard'),go=document.getElementById('installGo'),
+      hint=document.getElementById('installHint'),x=document.getElementById('installX');
+  if(!card)return;
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  var dismissed=false;try{dismissed=localStorage.getItem('installDismissed')==='1'}catch(e){}
+  if(standalone||dismissed)return;
+  var ua=navigator.userAgent||'';
+  var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    if(dismissed)return;
+    hint.textContent='Keep it on your home screen and open it offline on the trip.';
+    go.hidden=false;card.hidden=false;
+  });
+  window.addEventListener('appinstalled',function(){card.hidden=true;deferred=null});
+  go.addEventListener('click',function(){
+    if(!deferred)return;
+    var d=deferred;deferred=null;go.hidden=true;
+    d.prompt();
+    d.userChoice.then(function(c){if(c&&c.outcome==='accepted')card.hidden=true;else go.hidden=false}).catch(function(){});
+  });
+  x.addEventListener('click',function(){card.hidden=true;dismissed=true;try{localStorage.setItem('installDismissed','1')}catch(e){}});
+  if(ios){
+    var safari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+    hint.textContent=safari?'Tap Share, then \u201cAdd to Home Screen\u201d. Works offline on the trip.'
+                           :'Open this page in Safari, then tap Share \u2192 \u201cAdd to Home Screen\u201d.';
+    card.hidden=false;
+  }
+})();
+</script>
+</body>
 </html>
