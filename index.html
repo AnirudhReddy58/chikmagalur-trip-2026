@@ -339,11 +339,11 @@ footer .ft{padding-top:6px}
 
 <main id="home">
 <div class="wrap">
-<div class="summary-grid"><div>Estimated per person<strong>₹14.3–16.2k</strong><small>Including Airbnb</small></div><div>Departure<strong>21 Dec</strong><small>8:10 PM</small></div></div><div id="quick" class="quick"></div>
+<div class="summary-grid"><div>Estimated per person<strong>₹14.3–16.2k</strong><small>Including Airbnb</small></div><div>Departure<strong>21 Dec</strong><small>6:45 PM cab, LB Nagar</small></div></div><div id="quick" class="quick"></div>
 
 <div class="now" id="now" aria-live="polite">
 <p class="lab"><i></i><span id="nowLab">Trip plan</span></p>
-<p class="big" id="nowBig">Mon 21 Dec, 20:10 · Overnight bus to Bengaluru</p>
+<p class="big" id="nowBig">Mon 21 Dec, 18:45 · Cab from LB Nagar, then bus</p>
 <p class="sub" id="nowSub"></p>
 <div id="nowNext"></div>
 <div class="row" id="nowBtns"></div>
@@ -420,6 +420,7 @@ footer .ft{padding-top:6px}
 {
 const days=[
 {id:'day21',d:21,dow:'Mon',title:'Overnight bus',sub:'Overnight bus to Bengaluru',chips:[],items:[
+ {t:'18:45',tt:'Cab from LB Nagar to Shamshabad',n:'~25 km, about 30 min with no traffic. Leave by 6:45 PM to allow for the Monday evening rush.'},
  {t:'19:55',tt:'Report at Shamshabad boarding point',n:'In front of Hotel Hyderabad House, opposite Royal Juice.',q:'Hotel Hyderabad House Shamshabad'},
  {t:'20:10',tt:'FlixBus AC sleeper to Bengaluru',tag:['o','Booked'],n:'All 6 of us, seats 5A to 5F. Arrives Hebbal 06:15.'}]},
 {id:'day22',d:22,dow:'Tue',title:'Halebidu & Belur',sub:'Bengaluru → Halebidu → Belur → Yagachi → Chikmagalur',
@@ -534,7 +535,7 @@ const photos={
  day25:{src:'img/mullay.jpg',cap:'Mullayanagiri',by:'Anvesh1103 · CC BY-SA 4.0'}
 };
 const facts={
- day26:[['home','Arrival time pending']],day21:[['bus','20:10 · FlixBus AC sleeper'],['people','All 6, seats 5A–5F']],
+ day26:[['home','Arrival time pending']],day21:[['bus','Cab 18:45 · Bus 20:10'],['people','All 6, seats 5A–5F']],
  day22:[['car','~285 km'],['bed','Airbnb, Chikmagalur']],
  day23:[['car','~200 km, mostly ghat roads'],['fuel','Fill up before the ghats',1],['bed','Udupi']],
  day24:[['car','~230 km via Agumbe ghat'],['bed','Airbnb, Chikmagalur']],
@@ -728,10 +729,10 @@ const flat=[];days.forEach(D=>D.items.forEach((it,i)=>{const t=isT(it.t)?it.t:it
 const fmt=ms=>{const m=Math.round(ms/60000);if(m<60)return m+' min';const h=Math.floor(m/60);if(h<48)return h+' h'+(m%60?' '+(m%60)+' min':'');return Math.round(h/24)+' days';};
 const $=id=>document.getElementById(id);
 const tick=()=>{
- const now=Date.now(),start=at(21,'20:10'),end=at(26,'10:00');
+ const now=Date.now(),start=at(21,'18:45'),end=at(26,'10:00');
  document.querySelectorAll('.it.cur,.it.past').forEach(e=>e.classList.remove('cur','past'));
  $('now').classList.remove('live');
- if(now<start){$('nowLab').textContent='Trip starts in '+fmt(start-now);$('nowBig').textContent='Mon 21 Dec, 20:10 · Overnight bus to Bengaluru';$('nowSub').textContent='';$('nowNext').innerHTML='';$('nowBtns').innerHTML=`<a class="btn pri" href="#book">What to book</a><a class="btn" href="#day21">Day by day ${ic('arrow')}</a>`;return;}
+ if(now<start){$('nowLab').textContent='Trip starts in '+fmt(start-now);$('nowBig').textContent='Mon 21 Dec, 18:45 · Cab from LB Nagar, then bus';$('nowSub').textContent='';$('nowNext').innerHTML='';$('nowBtns').innerHTML=`<a class="btn pri" href="#book">What to book</a><a class="btn" href="#day21">Day by day ${ic('arrow')}</a>`;return;}
  if(now>end){$('nowLab').textContent='Trip done';$('nowBig').textContent='Welcome back to Hyderabad';$('nowSub').textContent='';$('nowNext').innerHTML='';$('nowBtns').innerHTML='';return;}
  $('now').classList.add('live');
  let ci=-1;for(let k=0;k<flat.length;k++)if(flat[k].ms<=now)ci=k;
