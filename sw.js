@@ -1,5 +1,5 @@
 // Chikmagalur trip site service worker: offline app shell + photos.
-const VERSION = 'v5-2026-12-17';
+const VERSION = 'v6-2026-12-18';
 const SHELL_CACHE = 'chik-shell-' + VERSION;
 const IMG_CACHE = 'chik-img-' + VERSION;
 const EXT_CACHE = 'chik-ext-' + VERSION;
