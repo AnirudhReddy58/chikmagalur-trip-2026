@@ -5,3 +5,4 @@
 nav[aria-label="Sections"]{display:none}
 #dateTabs button[aria-pressed=true]{background:light-dark(var(--forest),#2f7d5b);border-color:light-dark(var(--forest),#9be0bc);font-weight:700}
 .stop-photo,.ph .cr,.hero .cr,.fp .cr{display:none}
+#route,#plan,#book,#costs,#extras,#packing,#tips{scroll-margin-top:10px}.day{scroll-margin-top:84px}#ovMap .new-map-canvas{height:min(440px,46svh)}
