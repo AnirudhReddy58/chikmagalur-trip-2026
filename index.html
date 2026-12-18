@@ -253,7 +253,8 @@ button.mp{border:0;background:none;padding:0;cursor:pointer;font:inherit}
 .ck input:checked::after{content:"";width:6px;height:11px;border:solid var(--goldink);border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
 .ck .st{display:block;font-size:13px;font-weight:500;color:#a9cbb9;margin-top:3px}
 .ck .st.x{color:#ffc27a}
-.ck input:checked+span{color:#8fb3a1;text-decoration:line-through}
+.ck input:checked+span{color:#cfe3d7}
+.ck input:checked+span .st:not(.x){color:#9be0bc}
 .bk .small{color:#a9cbb9}
 .bk .more{border-color:rgb(255 255 255 / .14);margin-top:22px}
 .bk .more+.more{margin-top:0;border-top:0}
@@ -489,7 +490,7 @@ const days=[
  {t:'13:45',tt:'Lunch at A2B, Hassan',n:'On the highway. Veg.',q:'A2B Hassan'},
  {t:'18:30',tt:'Reach Bengaluru, return the car',n:'Singapura, by 7:30 PM.'},
  {t:'Night',at:'21:30',tt:'Overnight bus to Hyderabad',tag:['b','To book'],n:'Departure around 21:30–23:00. Arrive Hyderabad on the morning of Sat 26 Dec.'}]},
-{id:"day26",d:26,dow:"Sat",title:"Back home",chips:[],items:[{t:"Morning",tt:"Arrive in Hyderabad",n:"Exact arrival depends on return bus booking."}]}
+{id:"day26",d:26,dow:"Sat",title:"Back home",chips:[],items:[{t:"Morning",tt:"Arrive in Hyderabad",n:"Time depends on the return bus."}]}
 ];
 
 const extras=[
@@ -535,7 +536,7 @@ const photos={
  day25:{src:'img/mullay.jpg',cap:'Mullayanagiri',by:'Anvesh1103 · CC BY-SA 4.0'}
 };
 const facts={
- day26:[['home','Arrival time pending']],day21:[['bus','Cab 18:45 · Bus 20:10'],['people','All 6, seats 5A–5F']],
+ day26:[['home','Return bus still to book']],day21:[['bus','Cab 18:45 · Bus 20:10'],['people','All 6, seats 5A–5F']],
  day22:[['car','~285 km'],['bed','Airbnb, Chikmagalur']],
  day23:[['car','~200 km, mostly ghat roads'],['fuel','Fill up before the ghats',1],['bed','Udupi']],
  day24:[['car','~230 km via Agumbe ghat'],['bed','Airbnb, Chikmagalur']],
