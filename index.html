@@ -343,12 +343,12 @@ footer .ft{padding-top:6px}
 
 <div class="now" id="now" aria-live="polite">
 <p class="lab"><i></i><span id="nowLab">Trip plan</span></p>
-<p class="big" id="nowBig">Mon 21 Dec, 18:45 · Cab from LB Nagar, then bus</p>
-<p class="sub" id="nowSub"></p>
+<p class="big" id="nowBig">Mon 21 Dec, 6:45 PM</p>
+<p class="sub" id="nowSub">Cab from LB Nagar, then the 8:10 PM bus</p>
 <div id="nowNext"></div>
 <div class="row" id="nowBtns"></div>
 </div>
-<p class="alert"><svg class="ic"><use href="#i-alert"/></svg><span><b>Bus, trek, car, Airbnb and e-pass are booked.</b> <a href="#book">See what's left</a></span></p>
+<p class="alert"><svg class="ic"><use href="#i-alert"/></svg><span><b id="bookLeft">4 things still to book.</b> <a href="#book">See them</a></span></p>
 
 <section class="ovw" id="route"><h2>The map</h2><p class="small" style="font-size:15px">Pick a day, tap a pin.</p><div id="ovMap"></div><div id="accessDirectory"></div></section>
 </div>
@@ -713,7 +713,7 @@ const KEY='ckm-trip-book-v1';let saved={};
 try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){saved={}}
 const ck=document.getElementById('ck');
 ck.innerHTML=book.map(b=>`<li><label for="bk-${b[0]}"><input type="checkbox" id="bk-${b[0]}" data-k="${b[0]}"${(b[0] in saved?saved[b[0]]:b[2]==='Booked')?' checked':''}><span>${esc(b[1])}<span class="st${b[3]?' x':''}">${esc(b[2])}${b[3]?' · '+esc(b[3]):''}</span></span></label></li>`).join('');
-const prog=()=>{const n=book.filter(b=>b[0] in saved?saved[b[0]]:b[2]==='Booked').length;document.getElementById('progBar').style.width=(n/book.length*100)+'%';document.getElementById('progTxt').textContent=`${n} of ${book.length} done`;};
+const prog=()=>{const n=book.filter(b=>b[0] in saved?saved[b[0]]:b[2]==='Booked').length;document.getElementById('progBar').style.width=(n/book.length*100)+'%';document.getElementById('progTxt').textContent=`${n} of ${book.length} done`;{const left=book.length-n,al=document.getElementById('bookLeft');if(al)al.textContent=left?(left===1?'1 thing':left+' things')+' still to book.':'Everything is booked.'};};
 ck.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;saved[k]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(err){}prog();});
 prog();
 
@@ -732,7 +732,7 @@ const tick=()=>{
  const now=Date.now(),start=at(21,'18:45'),end=at(26,'10:00');
  document.querySelectorAll('.it.cur,.it.past').forEach(e=>e.classList.remove('cur','past'));
  $('now').classList.remove('live');
- if(now<start){$('nowLab').textContent='Trip starts in '+fmt(start-now);$('nowBig').textContent='Mon 21 Dec, 18:45 · Cab from LB Nagar, then bus';$('nowSub').textContent='';$('nowNext').innerHTML='';$('nowBtns').innerHTML=`<a class="btn pri" href="#book">What to book</a><a class="btn" href="#day21">Day by day ${ic('arrow')}</a>`;return;}
+ if(now<start){$('nowLab').textContent='Trip starts in '+fmt(start-now);$('nowBig').textContent='Mon 21 Dec, 6:45 PM';$('nowSub').textContent='Cab from LB Nagar, then the 8:10 PM bus';$('nowNext').innerHTML='';$('nowBtns').innerHTML=`<a class="btn pri" href="#book">What to book</a><a class="btn" href="#day21">Day by day ${ic('arrow')}</a>`;return;}
  if(now>end){$('nowLab').textContent='Trip done';$('nowBig').textContent='Welcome back to Hyderabad';$('nowSub').textContent='';$('nowNext').innerHTML='';$('nowBtns').innerHTML='';return;}
  $('now').classList.add('live');
  let ci=-1;for(let k=0;k<flat.length;k++)if(flat[k].ms<=now)ci=k;
