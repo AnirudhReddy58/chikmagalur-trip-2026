@@ -3,3 +3,4 @@
 #dayBar{position:sticky;top:0;z-index:11;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 0}#dayBar #dateTabs{margin-top:0}.daynav{display:flex;justify-content:space-between;gap:10px;margin:22px auto 0;max-width:720px;padding:0 18px}.daynav .btn{min-height:44px}
 
 nav[aria-label="Sections"]{display:none}
+#dateTabs button[aria-pressed=true]{background:light-dark(var(--forest),#2f7d5b);border-color:light-dark(var(--forest),#9be0bc);font-weight:700}
