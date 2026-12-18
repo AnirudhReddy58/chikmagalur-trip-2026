@@ -339,16 +339,16 @@ footer .ft{padding-top:6px}
 
 <main id="home">
 <div class="wrap">
-<div class="summary-grid"><div>Estimated per person<strong>₹14.3–16.3k</strong><small>Including Airbnb</small></div><div>Departure<strong>21 Dec</strong><small>8:40 PM</small></div></div><div id="quick" class="quick"></div>
+<div class="summary-grid"><div>Estimated per person<strong>₹14.3–16.2k</strong><small>Including Airbnb</small></div><div>Departure<strong>21 Dec</strong><small>8:10 PM</small></div></div><div id="quick" class="quick"></div>
 
 <div class="now" id="now" aria-live="polite">
 <p class="lab"><i></i><span id="nowLab">Trip plan</span></p>
-<p class="big" id="nowBig">Mon 21 Dec, 20:40 · Overnight bus to Bengaluru</p>
+<p class="big" id="nowBig">Mon 21 Dec, 20:10 · Overnight bus to Bengaluru</p>
 <p class="sub" id="nowSub"></p>
 <div id="nowNext"></div>
 <div class="row" id="nowBtns"></div>
 </div>
-<p class="alert"><svg class="ic"><use href="#i-alert"/></svg><span><b>Trek, car, Airbnb and e-pass are booked.</b> <a href="#book">See what's left</a></span></p>
+<p class="alert"><svg class="ic"><use href="#i-alert"/></svg><span><b>Bus, trek, car, Airbnb and e-pass are booked.</b> <a href="#book">See what's left</a></span></p>
 
 <section class="ovw" id="route"><h2>The map</h2><p class="small" style="font-size:15px">Pick a day, tap a pin.</p><div id="ovMap"></div><div id="accessDirectory"></div></section>
 </div>
@@ -381,7 +381,7 @@ footer .ft{padding-top:6px}
 <p class="small">Starting prices, all 6 together.</p>
 </div></details>
 
-<details class="more"><summary id="costs">Cost per person <span>~₹14,297–16,277 incl. Airbnb</span></summary><div class="in">
+<details class="more"><summary id="costs">Cost per person <span>~₹14,276–16,156 incl. Airbnb</span></summary><div class="in">
 <table><thead><tr><th>Item</th><th class="r">Per person</th></tr></thead><tbody id="costRows"></tbody></table>
 <p class="small">Estimates for 6. Car plan covers 1,068 km; extra km is ₹9/km.</p>
 </div></details>
@@ -420,15 +420,14 @@ footer .ft{padding-top:6px}
 {
 const days=[
 {id:'day21',d:21,dow:'Mon',title:'Overnight bus',sub:'Overnight bus to Bengaluru',chips:[],items:[
- {t:'20:40',tt:'BSR Tours & Travels · Volvo 9600 AC sleeper',tag:['b','To book'],n:'Suggested bus for 4 of us. From ₹1,809 per person (₹1,628 after 10% off), rated 4.8. Listed on redBus.'},
- {t:'Backup',tt:'VSR Tours 20:55 · zingbus plus 19:10',n:'VSR drops at Yelahanka 06:10. zingbus plus drops at Yelahanka 05:50 or Hebbal 06:00.',soft:1},
- {t:'Evening',tt:'The other 2 friends travel separately',n:'They meet the group in Bengaluru on the morning of 22 Dec.',soft:1}]},
+ {t:'19:55',tt:'Report at Shamshabad boarding point',n:'In front of Hotel Hyderabad House, opposite Royal Juice.',q:'Hotel Hyderabad House Shamshabad'},
+ {t:'20:10',tt:'FlixBus AC sleeper to Bengaluru',tag:['o','Booked'],n:'All 6 of us, seats 5A to 5F. Arrives Hebbal 06:15.'}]},
 {id:'day22',d:22,dow:'Tue',title:'Halebidu & Belur',sub:'Bengaluru → Halebidu → Belur → Yagachi → Chikmagalur',
  chips:[['Drive','~285 km · Singapura → Hesaraghatta Road → Nelamangala → NH75 west'],['Sleep','Airbnb, Chikmagalur']],
  route:['Yelahanka, Bengaluru','Hoysaleswara Temple, Halebidu','Chennakeshava Temple, Belur','Yagachi Dam, Belur','Chikmagalur'],
  items:[
- {t:'06:10',tt:'Off the bus at Yelahanka',n:'Opposite the Air Force Station',q:'Yelahanka Air Force Station Bengaluru'},
- {t:'06:30',tt:'Hotel Park Lane, Kattigenahalli',tag:['b','To book'],n:'Near the BSF bus stop, Yelahanka. Hourly from ₹969. The 3 girls get ready first while the 3 boys go for the car.',q:'Hotel Park Lane Kattigenahalli Yelahanka'},
+ {t:'06:15',tt:'Off the bus at Hebbal',n:'Hebbal drop point. ~13 km to the hotel.',q:'Hebbal bus stop Bengaluru'},
+ {t:'06:45',tt:'Hotel Park Lane, Kattigenahalli',tag:['b','To book'],n:'Near the BSF bus stop, Yelahanka. Hourly from ₹969. The 3 girls get ready first while the 3 boys go for the car.',q:'Hotel Park Lane Kattigenahalli Yelahanka'},
  {t:'07:00',tt:'Boys leave to fetch the car',n:'Zoomcar Renault Triber 2024 automatic in Singapura, ~₹12,690 on the 1,068 km plan. ~12 km, 20–25 min.'},
  {t:'07:30',tt:'Boys back with the car',n:'Check tyres, spare wheel and FASTag; walkaround video.'},
  {t:'07:45',tt:'Boys get ready',soft:1},
@@ -510,15 +509,15 @@ const book=[
  ['hotel','Hotel Park Lane, Yelahanka, 22 Dec morning','To book'],
  ['udupi','Udupi stay, 23 Dec','To book'],
  ['bus2','Bus back to Hyderabad, 25 Dec night','To book'],
- ['bus1','Bus to Bengaluru, 21 Dec, BSR Tours 8:40 PM','To book'],
- ['samse','Samse homestay: bath stop after the trek','To arrange'],
+  ['samse','Samse homestay: bath stop after the trek','To arrange'],
+ ['bus1','FlixBus to Bengaluru, 21 Dec 8:10 PM, seats 5A–5F','Booked'],
  ['nt','Netravati trek, 23 Dec (2 bookings)','Booked'],
  ['car','Zoomcar Triber automatic, 22–25 Dec','Booked'],
  ['airbnb','Airbnb, Chikmagalur, 22 & 24 Dec','Booked','ask about 3:30 AM exit'],
  ['epass','Mullayanagiri e-pass, 25 Dec','Booked']
 ];
 
-const costs=[['Bus to Bengaluru (4 tickets at ₹1,628–1,809, shared by 6)','~₹1,100–1,200'],['Bus back to Hyderabad (all 6, estimate)','~₹1,600–1,800'],['Car, Triber automatic','₹2,115'],['Fuel + tolls','₹1,650–2,150'],['Netravati permit (guide fee may be extra)','₹500'],['Mullayanagiri pass','~₹20'],['Udupi stay','₹450–1,300'],['Hotel Park Lane','₹160–325'],['Samse bath stop','₹85–250'],["St Mary's ferry (optional)",'₹350'],['Food, ₹1,000/day × 4 days (22–25 Dec)','₹4,000'],['Airbnb, Chikmagalur (22 & 24 Dec; ₹13,600 total)','₹2,267']];
+const costs=[['Bus to Bengaluru (FlixBus, all 6)','₹1,079'],['Bus back to Hyderabad (all 6, estimate)','~₹1,600–1,800'],['Car, Triber automatic','₹2,115'],['Fuel + tolls','₹1,650–2,150'],['Netravati permit (guide fee may be extra)','₹500'],['Mullayanagiri pass','~₹20'],['Udupi stay','₹450–1,300'],['Hotel Park Lane','₹160–325'],['Samse bath stop','₹85–250'],["St Mary's ferry (optional)",'₹350'],['Food, ₹1,000/day × 4 days (22–25 Dec)','₹4,000'],['Airbnb, Chikmagalur (22 & 24 Dec; ₹13,600 total)','₹2,267']];
 
 const tips=["Temple later that day? Eat veg before it. Non-veg only after the last temple.",
 "Elephants near Mullayanagiri: no estate roads at night.",
@@ -535,7 +534,7 @@ const photos={
  day25:{src:'img/mullay.jpg',cap:'Mullayanagiri',by:'Anvesh1103 · CC BY-SA 4.0'}
 };
 const facts={
- day26:[['home','Arrival time pending']],day21:[['bus','20:40 · Volvo AC sleeper'],['people','4 of us; 2 join in Bengaluru']],
+ day26:[['home','Arrival time pending']],day21:[['bus','20:10 · FlixBus AC sleeper'],['people','All 6, seats 5A–5F']],
  day22:[['car','~285 km'],['bed','Airbnb, Chikmagalur']],
  day23:[['car','~200 km, mostly ghat roads'],['fuel','Fill up before the ghats',1],['bed','Udupi']],
  day24:[['car','~230 km via Agumbe ghat'],['bed','Airbnb, Chikmagalur']],
@@ -704,7 +703,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-show],[dat
  if(b.dataset.open){const sec=document.getElementById(b.dataset.open),ds=[...sec.querySelectorAll('.dl details')],open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);b.textContent=open?'Close all notes':'Open all notes';return}
  const [day,i]=b.dataset.show.split(':'),p=stopFor(day,+i),M=mapsList.find(m=>m.host.parentElement.dataset.day===day);if(!M||!p)return;M.mv.scrollIntoView({block:'center'});M.select(p)});
 document.getElementById('extraList').innerHTML=extras.map(e=>`<li${e[0]==='Skip'?' class="sk"':''}><div><small>${esc(e[0])}</small><b>${esc(e[1])}</b><p>${esc(e[2])}</p></div>${e[3]?mapA(e[3],e[1]):''}</li>`).join('');
-document.getElementById('costRows').innerHTML=costs.map(c=>`<tr><td>${esc(c[0])}</td><td class="r">${esc(c[1])}</td></tr>`).join('')+`<tr class="tot"><td>Total, including Airbnb</td><td class="r">₹14,297–16,277</td></tr>`;
+document.getElementById('costRows').innerHTML=costs.map(c=>`<tr><td>${esc(c[0])}</td><td class="r">${esc(c[1])}</td></tr>`).join('')+`<tr class="tot"><td>Total, including Airbnb</td><td class="r">₹14,276–16,156</td></tr>`;
 document.getElementById('tipList').innerHTML=tips.map(t=>`<li>${ic('alert')}<span>${esc(t)}</span></li>`).join('');
 document.getElementById('credits').innerHTML='Road lines, distances and drive times: © OpenStreetMap contributors (ODbL), routed with OSRM. Photos and map from Wikimedia Commons, resized and cropped: '+credits.map(c=>`${esc(c[0])} by ${esc(c[1])}, <a href="https://commons.wikimedia.org/wiki/${c[3]}" target="_blank" rel="noopener">${esc(c[2])}</a>`).join('; ')+'.';
 
@@ -729,10 +728,10 @@ const flat=[];days.forEach(D=>D.items.forEach((it,i)=>{const t=isT(it.t)?it.t:it
 const fmt=ms=>{const m=Math.round(ms/60000);if(m<60)return m+' min';const h=Math.floor(m/60);if(h<48)return h+' h'+(m%60?' '+(m%60)+' min':'');return Math.round(h/24)+' days';};
 const $=id=>document.getElementById(id);
 const tick=()=>{
- const now=Date.now(),start=at(21,'20:40'),end=at(26,'10:00');
+ const now=Date.now(),start=at(21,'20:10'),end=at(26,'10:00');
  document.querySelectorAll('.it.cur,.it.past').forEach(e=>e.classList.remove('cur','past'));
  $('now').classList.remove('live');
- if(now<start){$('nowLab').textContent='Trip starts in '+fmt(start-now);$('nowBig').textContent='Mon 21 Dec, 20:40 · Overnight bus to Bengaluru';$('nowSub').textContent='';$('nowNext').innerHTML='';$('nowBtns').innerHTML=`<a class="btn pri" href="#book">What to book</a><a class="btn" href="#day21">Day by day ${ic('arrow')}</a>`;return;}
+ if(now<start){$('nowLab').textContent='Trip starts in '+fmt(start-now);$('nowBig').textContent='Mon 21 Dec, 20:10 · Overnight bus to Bengaluru';$('nowSub').textContent='';$('nowNext').innerHTML='';$('nowBtns').innerHTML=`<a class="btn pri" href="#book">What to book</a><a class="btn" href="#day21">Day by day ${ic('arrow')}</a>`;return;}
  if(now>end){$('nowLab').textContent='Trip done';$('nowBig').textContent='Welcome back to Hyderabad';$('nowSub').textContent='';$('nowNext').innerHTML='';$('nowBtns').innerHTML='';return;}
  $('now').classList.add('live');
  let ci=-1;for(let k=0;k<flat.length;k++)if(flat[k].ms<=now)ci=k;
