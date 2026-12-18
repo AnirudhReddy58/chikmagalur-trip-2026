@@ -1,5 +1,5 @@
 // Chikmagalur trip site service worker: offline app shell + photos.
-const VERSION = 'v6-2026-12-18';
+const VERSION = 'v7-2026-12-18';
 const SHELL_CACHE = 'chik-shell-' + VERSION;
 const IMG_CACHE = 'chik-img-' + VERSION;
 const EXT_CACHE = 'chik-ext-' + VERSION;
@@ -76,6 +76,25 @@ async function staleWhileRevalidate(req, cacheName, fallback) {
   return new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
 }
 
+// Online: get the newest page and code first, so changes show on the next open.
+// Offline or slow (over 4 s): fall back to the saved copy.
+async function networkFirst(req, cacheName, fallback) {
+  const cache = await caches.open(cacheName);
+  const network = fetch(req).then(res => {
+    if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
+    return res;
+  });
+  const timeout = new Promise(r => setTimeout(() => r(null), 4000));
+  try {
+    const res = await Promise.race([network, timeout]);
+    if (res && res.ok) return res;
+  } catch (e) {}
+  const hit = (await cache.match(req, { ignoreSearch: true })) || (fallback && await cache.match(fallback));
+  if (hit) return hit;
+  try { const res = await network; if (res) return res; } catch (e) {}
+  return new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain' } });
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -83,7 +102,7 @@ self.addEventListener('fetch', event => {
   const sameOrigin = url.origin === self.location.origin;
 
   if (req.mode === 'navigate') {
-    event.respondWith(staleWhileRevalidate(req, SHELL_CACHE, './index.html'));
+    event.respondWith(networkFirst(req, SHELL_CACHE, './index.html'));
     return;
   }
   if (sameOrigin) {
@@ -91,7 +110,7 @@ self.addEventListener('fetch', event => {
       event.respondWith(cacheFirst(req, IMG_CACHE));
       return;
     }
-    event.respondWith(staleWhileRevalidate(req, SHELL_CACHE));
+    event.respondWith(networkFirst(req, SHELL_CACHE));
     return;
   }
   // Leaflet, Google Fonts (and their font files), map tiles seen before.
