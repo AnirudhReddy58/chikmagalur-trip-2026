@@ -124,6 +124,7 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(
 .it.past{opacity:.42}
 .it.cur{background:var(--goldsoft);border-radius:14px;border-color:transparent;box-shadow:0 0 0 8px var(--goldsoft)}
 .it.cur+.it{border-color:transparent}
+.stay{display:inline-flex;align-items:center;gap:5px;margin:6px 0 0;padding:1px 9px 1px 7px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--leaf);background:color-mix(in srgb,var(--leaf) 12%,transparent)}.stay .ic{width:13px;height:13px}
 .tag{display:inline-block;margin-left:7px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.7;vertical-align:1px;white-space:nowrap}
 .tag.b{background:var(--gold);color:var(--goldink)}
 .tag.x{background:var(--warnsoft);color:var(--warn)}
@@ -435,11 +436,11 @@ const days=[
  {t:'07:45',tt:'Boys get ready',soft:1},
  {t:'08:15',tt:'Breakfast at Krishna Leela Grand',tag:['x','Veg only'],soft:1,q:'Krishna Leela Grand Kattigenahalli'},
  {t:'08:30',tt:'Leave for Halebidu',n:'~220 km, about 3–3.5 h, via Nelamangala and NH75 to avoid city traffic.'},
- {t:'11:45',tt:'Hoysaleswara Temple, Halebidu',n:'Until 12:40.',q:'Hoysaleswara Temple Halebidu'},
- {t:'12:40',tt:'Lunch at Itihakala, Halebidu',tag:['x','Veg only'],n:'Next to the temple. Opens 12.',q:'Itihakala Halebidu'},
+ {t:'11:45',tt:'Hoysaleswara Temple, Halebidu',stay:'~1 hr',n:'Until 12:40. Open 6:30 AM–9 PM.',q:'Hoysaleswara Temple Halebidu'},
+ {t:'12:40',tt:'Lunch at Itihakala, Halebidu',stay:'~45 min',tag:['x','Veg only'],n:'Next to the temple. Opens 12.',q:'Itihakala Halebidu'},
  {t:'13:25',tt:'Leave for Belur',n:'~37 km, ~45 min'},
- {t:'14:10',tt:'Chennakeshava Temple, Belur',n:'Until 15:15.',q:'Chennakeshava Temple Belur'},
- {t:'15:20',tt:'Yagachi Dam backwaters',n:'Short stop, ~5 km from Belur.',q:'Yagachi Dam Belur'},
+ {t:'14:10',tt:'Chennakeshava Temple, Belur',stay:'~1 hr',n:'Until 15:15. Open 7:30 AM–7:30 PM.',q:'Chennakeshava Temple Belur'},
+ {t:'15:20',tt:'Yagachi Dam backwaters',stay:'~25 min',n:'Short stop, ~5 km from Belur. Open till 6 PM.',q:'Yagachi Dam Belur'},
  {t:'15:45',tt:'Leave Yagachi for Chikmagalur',n:'~24 km, ~25 min'},
  {t:'16:15',tt:'Check in at the Airbnb'},
  {t:'20:00',tt:'Dinner in Chikmagalur town',tag:['x','Datta Jayanti procession'],n:'Expect crowds in town. Town Canteen closes 8:30 PM, so try Donne Biriyani.',q:'Donne Biriyani Chikmagalur'}],
@@ -450,30 +451,30 @@ const days=[
  items:[
  {t:'03:15',tt:'Wake up',n:'Leave the Airbnb at 03:30 with packed breakfast and snacks.'},
  {t:'05:45',tt:'Netravati check post, Samse',tag:['x','Report 10 min early'],n:'~2–2.5 h on ghat roads. Carry the same original photo ID used for booking.',q:'Samse, Chikmagalur district'},
- {t:'06:00',tt:'Netravati Peak trek',tag:['o','Booked'],n:'Booked slot is 06:00–11:00. ~12 km round trip, 5–6 h, so expect to be back around 11:00–12:00. Forest guide mandatory.'},
- {t:'12:15',tt:'Bath at a Samse homestay',n:'Near the check post. Backup: change in shifts and use a clean washroom in Kalasa.'},
- {t:'13:25',tt:'Horanadu Annapoorneshwari Temple',n:'Darshan and free lunch prasada (about noon–3 PM). Men remove shirts inside; dress modestly.',q:'Annapoorneshwari Temple Horanadu'},
- {t:'14:40',tt:'Kalasa Kalaseshwara Temple',n:'Until 15:10. Closes for a midday break.',q:'Kalaseshwara Temple Kalasa'},
- {t:'16:10',tt:'Karkala Gommateshwara (Bahubali)',n:'Until 16:45. Stone steps up the hill, free entry.',q:'Karkala Gomateshwara'},
- {t:'17:30',tt:'Check in to the Udupi stay',n:'Freshen up and change into temple clothes.'},
- {t:'18:00',tt:'Sri Krishna Matha, Udupi',n:'Until 19:15. Evening aarti and chariot procession 7–8 PM. Men remove shirts and vests before the inner sanctum; no shorts.',q:'Sri Krishna Matha Udupi'},
- {t:'19:30',tt:'Dinner in Udupi',n:'Machali for fish, or Mitra Samaj for veg.',q:'Machali Udupi'}]},
+ {t:'06:00',tt:'Netravati Peak trek',tag:['o','Booked'],stay:'~6 hr',n:'~12 km up and back. Expect to be back by about 12:00. Forest guide is a must.'},
+ {t:'12:15',tt:'Bath at a Samse homestay',stay:'~45 min',n:'Near the check post. Backup: change in shifts and use a clean washroom in Kalasa.'},
+ {t:'13:40',tt:'Horanadu Annapoorneshwari Temple',stay:'~1.25 hr',n:'Until 15:00. Darshan and free lunch prasada. Men remove shirts inside.',q:'Annapoorneshwari Temple Horanadu'},
+ {t:'15:30',tt:'Kalasa Kalaseshwara Temple',stay:'~30 min',n:'Shut 1–3:30 PM, so we go at 3:30 when it opens.',q:'Kalaseshwara Temple Kalasa'},
+ {t:'17:30',tt:'Karkala Gommateshwara (Bahubali)',stay:'~35 min',n:'Stone steps up the hill, free. Sunset view. Skip if we are late.',q:'Karkala Gomateshwara'},
+ {t:'18:50',tt:'Check in to the Udupi stay',n:'Freshen up and change into temple clothes.'},
+ {t:'19:15',tt:'Sri Krishna Matha, Udupi',stay:'~1 hr',n:'Evening procession until 8 PM. Men remove shirts inside; no shorts.',q:'Sri Krishna Matha Udupi'},
+ {t:'20:30',tt:'Dinner in Udupi',n:'Machali for fish, or Mitra Samaj for veg.',q:'Machali Udupi'}]},
 {id:'day24',d:24,dow:'Thu',title:'Coast & Sringeri',sub:'Udupi → Malpe → Agumbe → Sringeri → Chikmagalur',
  chips:[['Drive','~230 km via Agumbe ghat'],['Sleep','Airbnb, Chikmagalur']],
  route:['Udupi','Malpe Beach','Agumbe sunset point','Sringeri Sharada Peetham','Chikmagalur'],
  items:[
  {t:'06:15',tt:'Wake up',soft:1},
- {t:'06:45',tt:'Krishna Matha morning darshan',n:'Until 08:00. The 8:00 AM Alankara pooja is a nice time to go.',q:'Sri Krishna Matha Udupi'},
- {t:'08:15',tt:'Breakfast at Mitra Samaj',n:'Goli baje, Mangalore buns, filter coffee.',q:'Mitra Samaj Udupi'},
+ {t:'06:45',tt:'Krishna Matha morning darshan',stay:'~1.25 hr',n:'Until 08:00. The 8:00 AM Alankara pooja is a nice time to go.',q:'Sri Krishna Matha Udupi'},
+ {t:'08:15',tt:'Breakfast at Mitra Samaj',stay:'~45 min',n:'Goli baje, Mangalore buns, filter coffee.',q:'Mitra Samaj Udupi'},
  {t:'09:00',tt:'Check out',soft:1},
- {t:'09:15',tt:"Malpe & St Mary's Island ferry",n:'Until 11:45. Boats 9 AM–5 PM, ₹350 per adult, ~2 h. Or just Malpe Beach.',q:"St Mary's Island ferry Malpe"},
+ {t:'09:15',tt:"Malpe & St Mary's Island ferry",stay:'~2.5 hr',n:'Until 11:45. Boats 9 AM–5 PM, ₹350 per adult. Or just Malpe Beach.',q:"St Mary's Island ferry Malpe"},
  {t:'Alt.',tt:'Kaup Beach & lighthouse',tag:['o','Instead of St Mary\'s'],n:"Alternative to St Mary's Island, ~17 km south of Udupi. Climb the lighthouse for the coast view.",q:'Kaup Lighthouse',soft:1},
- {t:'12:00',tt:'Lunch at Gokul Krishna Veg, Udupi',tag:['x','Veg only'],n:'Pure veg, since Sringeri temple comes after. Try neer dosa and gadbad ice cream.',q:'Gokul Krishna Veg Restaurant Udupi'},
- {t:'13:00',tt:'Leave for Chikmagalur via Agumbe'},
- {t:'15:00',tt:'Agumbe sunset viewpoint',n:'Quick stop as we drive past, for the valley view.',q:'Agumbe sunset point'},
- {t:'16:00',tt:'Sringeri Sharada Temple',n:'Until ~17:00. Open 4–9 PM in the evening; traditional Indian attire for darshan.',q:'Sringeri Sharada Peetham temple'},
- {t:'18:45',tt:'Check in at the Airbnb'},
- {t:'Evening',tt:'Hirekolale Lake',tag:['o','Optional'],n:'Only if we arrive with daylight. Back before dark: elephants on estate roads.',q:'Hirekolale Lake',soft:1},
+ {t:'12:00',tt:'Lunch at Gokul Krishna Veg, Udupi',stay:'~1 hr',tag:['x','Veg only'],n:'Pure veg, since Sringeri temple comes after. Try neer dosa and gadbad ice cream.',q:'Gokul Krishna Veg Restaurant Udupi'},
+ {t:'13:30',tt:'Leave for Chikmagalur via Agumbe',n:'~1 h up the ghat.'},
+ {t:'14:30',tt:'Agumbe sunset viewpoint',stay:'~30 min',n:'Quick stop as we drive past, for the valley view.',q:'Agumbe sunset point'},
+ {t:'16:00',tt:'Sringeri Sharada Temple',stay:'~1.25 hr',n:'Shut 2–4 PM, so we reach at 4. Until 17:15. Traditional clothes for darshan.',q:'Sringeri Sharada Peetham temple'},
+ {t:'19:00',tt:'Check in at the Airbnb',n:'~1 h 45 min from Sringeri via Koppa.'},
+ {t:'Evening',tt:'Hirekolale Lake',tag:['o','Likely skip'],n:'Sunset is ~6:15 PM and we reach after dark. Elephants on estate roads at night.',q:'Hirekolale Lake',soft:1},
  {t:'20:00',tt:'Dinner in Chikmagalur town',soft:1}]},
 {id:'day25',d:25,dow:'Fri',title:'Mullayanagiri & return',sub:'Mullayanagiri → Bengaluru → overnight bus',
  chips:[['Drive','~320 km including the peak'],['Leave by','12:30 from Chikmagalur, to reach Bengaluru by 18:30–19:30']],
@@ -481,13 +482,13 @@ const days=[
  items:[
  {t:'04:45',tt:'Wake up',n:'Pack everything and check out.'},
  {t:'05:15',tt:'Drive to Mullayanagiri',tag:['x','Dark · elephants'],n:'Drive slowly; elephants move near the foothills.'},
- {t:'06:00',tt:'Mullayanagiri peak',n:'Until 08:00, with the 6 AM–12 PM e-pass.',q:'Mullayanagiri'},
- {t:'08:15',tt:'Seethalayanagiri or Baba Budangiri',n:'One quick nearby stop, until ~09:30.',q:'Baba Budangiri Chikmagalur'},
- {t:'Option',tt:'Jhari (Buttermilk) Falls by local jeep',tag:['o','Instead of Seethalayanagiri'],n:'No entry fee; jeep ~₹800 per jeep (up to 6). Allow ~2 h.',q:'Jhari Falls Chikmagalur',soft:1},
- {t:'10:15',tt:'Late breakfast at Town Canteen',q:'Town Canteen Chikmagalur'},
- {t:'11:00',tt:'Optional coffee estate or Coffee Museum',n:'Then fill the tank in town.'},
+ {t:'06:00',tt:'Mullayanagiri peak',stay:'~1.75 hr',n:'Until 07:45. ~500 steps to the top. Sunrise ~6:40.',q:'Mullayanagiri'},
+ {t:'08:00',tt:'Seethalayanagiri or Baba Budangiri',stay:'~45 min',n:'One quick stop. Seethalayanagiri is next door; Baba Budangiri is ~45 min away.',q:'Baba Budangiri Chikmagalur'},
+ {t:'Option',tt:'Jhari (Buttermilk) Falls by local jeep',tag:['o','Instead of Seethalayanagiri'],stay:'~2 hr',n:'No entry fee; jeep ~₹800 per jeep (up to 6). Open 6 AM.',q:'Jhari Falls Chikmagalur',soft:1},
+ {t:'10:00',tt:'Late breakfast at Town Canteen',stay:'~45 min',q:'Town Canteen Chikmagalur'},
+ {t:'11:00',tt:'Optional coffee estate or Coffee Museum',stay:'~1 hr',n:'Museum opens 10 AM; it may close for Christmas. Then fill the tank.'},
  {t:'12:30',tt:'Leave for Bengaluru',n:'~250 km, 5.5–6.5 h with a food and fuel break.'},
- {t:'13:45',tt:'Lunch at A2B, Hassan',n:'On the highway. Veg.',q:'A2B Hassan'},
+ {t:'13:45',tt:'Lunch at A2B, Hassan',stay:'~45 min',n:'On the highway. Veg.',q:'A2B Hassan'},
  {t:'18:30',tt:'Reach Bengaluru, return the car',n:'Singapura, by 7:30 PM.'},
  {t:'Night',at:'21:30',tt:'Overnight bus to Hyderabad',tag:['b','To book'],n:'Departure around 21:30–23:00. Arrive Hyderabad on the morning of Sat 26 Dec.'}]},
 {id:"day26",d:26,dow:"Sat",title:"Back home",chips:[],items:[{t:"Morning",tt:"Arrive in Hyderabad",n:"Time depends on the return bus."}]}
@@ -691,7 +692,7 @@ ${STOPS[D.id]?`<div class="dmap" data-day="${D.id}"></div>`:''}
 <div class="dbtns">${D.route?`<a class="btn pri" href="${esc(gr(D.route))}" target="_blank" rel="noopener">${ic('route')}Day route in Google Maps</a>`:''}<button type="button" class="btn" data-open="${D.id}">Open all notes</button></div>
 <ul class="dl">${D.items.map((it,i)=>`<li class="it${it.soft?' soft':''}" id="${D.id}-${i}">
 <span class="tm${isT(it.t)?'':' w'}">${esc(it.t)}</span>
-<div>${it.n?`<details><summary>${esc(it.tt)}${tagH(it.tag)}</summary><p>${esc(it.n)}</p></details>`:`<span class="tt">${esc(it.tt)}${tagH(it.tag)}</span>`}</div>
+<div>${it.n?`<details><summary>${esc(it.tt)}${tagH(it.tag)}</summary><p>${esc(it.n)}</p></details>`:`<span class="tt">${esc(it.tt)}${tagH(it.tag)}</span>`}${it.stay?`<p class="stay">${ic('clock')}${esc(it.stay)} here</p>`:''}</div>
 ${(sp=>sp?`<button type="button" class="mp" data-show="${D.id}:${i}" aria-label="Stop ${num(sp)}: show on the map"><span class="no" style="--c:${DC[D.id]}">${num(sp)}</span></button>`:it.q?mapA(it.q,it.tt):'<span></span>')(stopFor(D.id,i))}</li>`).join('')}</ul>
 ${(D.chips.length||D.foot)?`<details class="more"><summary>Day details</summary><div class="in">
 ${D.chips.map(c=>`<p><b>${esc(c[0])}:</b> ${esc(c[1])}</p>`).join('')}${D.foot?`<p>${esc(D.foot)}</p>`:''}</div></details>`:''}
