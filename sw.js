@@ -1,5 +1,5 @@
 // Chikmagalur trip site service worker: offline app shell + photos.
-const VERSION = 'v19-2026-12-18';
+const VERSION = 'v20-2026-12-18';
 const SHELL_CACHE = 'chik-shell-' + VERSION;
 const IMG_CACHE = 'chik-img-' + VERSION;
 const EXT_CACHE = 'chik-ext-' + VERSION;
@@ -80,7 +80,7 @@ async function staleWhileRevalidate(req, cacheName, fallback) {
 // Offline or slow (over 4 s): fall back to the saved copy.
 async function networkFirst(req, cacheName, fallback) {
   const cache = await caches.open(cacheName);
-  const network = fetch(req).then(res => {
+  const network = fetch(req, { cache: 'no-cache' }).then(res => {
     if (res && res.ok) cache.put(req, res.clone()).catch(() => {});
     return res;
   });
