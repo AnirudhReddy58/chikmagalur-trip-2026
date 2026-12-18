@@ -4,7 +4,7 @@
 
 nav[aria-label="Sections"]{display:none}
 #dateTabs button[aria-pressed=true]{background:light-dark(var(--forest),#2f7d5b);border-color:light-dark(var(--forest),#9be0bc);font-weight:700}
-.stop-photo,.ph .cr,.hero .cr,.fp .cr{display:none}
+.stop-photo figcaption,.ph .cr,.hero .cr,.fp .cr{display:none}.stop-leg{font-size:13px;font-weight:600;color:var(--leaf);margin:4px 0 0}
 #route,#plan,#book,#costs,#extras,#packing,#tips{scroll-margin-top:10px}.day{scroll-margin-top:84px}#ovMap .new-map-canvas{height:min(440px,46svh)}
 .food{margin:22px 0 0}.food h3{font-size:20px;margin:0 0 10px}.food-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.food-row::-webkit-scrollbar{display:none}
 .food-card{flex:0 0 72%;max-width:250px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:18px;background:var(--soft);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
