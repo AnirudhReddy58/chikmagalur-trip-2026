@@ -45,7 +45,7 @@ if(P.seethala&&P.baba){const b=P.baba.items.find(x=>/Seethalayanagiri/.test(x.it
 const NAMES={coffee:'Coffee estate',stmary:"St Mary's Island & Malpe",baba:'Baba Budangiri',samse:'Samse · Netravati check post'};
 Object.entries(NAMES).forEach(([k,n])=>{if(P[k])P[k].name=n});
 
-const legFor=(day,i)=>{try{const s=allStops.find(s=>s.day===day&&s.items&&s.items.includes(i));if(!s)return'';if(s.boat)return 'By boat from '+s.from;if(s.leg&&s.from){const l=s.leg;const dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');return 'From '+s.from.replace(/ \(option\)| area(?=,|$)/g,'')+': '+l[0]+' km · about '+dur(l[1])}}catch(e){}return ''};
+const legFor=(day,i)=>{try{const s=allStops.find(s=>s.day===day&&s.items&&s.items.includes(i));if(!s)return'';if(s.boat)return 'By boat from '+s.from;if(s.leg&&s.from){const l=s.leg;const dur=m=>m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'');return 'From '+s.from.replace(/ \((option|alternative)\)| area(?=,|$)/g,'')+': '+l[0]+' km · about '+dur(l[1])}}catch(e){}return ''};
 const mapsHref=p=>{if(p.q)return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q);if(p.lat!=null)return 'https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lon;return link(p.name)};
 const timeTxt=t=>{const m=/^([01]\d|2[0-3]):([0-5]\d)$/.exec(t);if(!m)return t;const h=+m[1];return (h%12||12)+':'+m[2]+' '+(h<12?'AM':'PM')};
 
