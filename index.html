@@ -442,7 +442,7 @@ const days=[
  {t:'14:10',tt:'Chennakeshava Temple, Belur',stay:'~1 h',n:'Until 15:15. Open 7:30 AM–7:30 PM.',q:'Chennakeshava Temple Belur'},
  {t:'15:20',tt:'Yagachi Dam backwaters',stay:'~25 min',n:'Short stop, ~5 km from Belur. Open till 6 PM.',q:'Yagachi Dam Belur'},
  {t:'15:45',tt:'Leave Yagachi for Chikmagalur',n:'~24 km, ~25 min'},
- {t:'16:15',tt:'Check in at the Airbnb'},
+ {t:'16:15',tt:'Check in at the Airbnb',n:'Marina Stay, Barlane Rd, Jyothinagar. Check-in from 12 PM.',q:'Marina Stay Barlane Road Chikmagalur'},
  {t:'20:00',tt:'Dinner in Chikmagalur town',tag:['x','Datta Jayanti procession'],n:'Expect crowds in town. Town Canteen closes 8:30 PM, so try Donne Biriyani.',q:'Donne Biriyani Chikmagalur'}],
  foot:"Backup: if the hotel won't allow one room in turns, take two rooms, one for the girls and one for the boys. Pack trek bags tonight."},
 {id:'day23',d:23,dow:'Wed',title:'Netravati & temples',sub:'Netravati trek → Horanadu → Kalasa → Karkala → Udupi',
@@ -473,14 +473,14 @@ const days=[
  {t:'13:30',tt:'Leave for Chikmagalur via Agumbe',n:'~1 h up the ghat.'},
  {t:'14:30',drive:'From Udupi: ~52 km · about 1 h up the ghat',tt:'Agumbe sunset viewpoint',stay:'~30 min',n:'Quick stop as we drive past, for the valley view.',q:'Agumbe sunset point'},
  {t:'16:00',tt:'Sringeri Sharada Temple',stay:'~1 h 15 min',n:'Shut 2–4 PM, so we reach at 4. Until 17:15. Traditional clothes for darshan.',q:'Sringeri Sharada Peetham temple'},
- {t:'19:00',tt:'Check in at the Airbnb',n:'~1 h 45 min from Sringeri via Koppa.'},
+ {t:'19:00',tt:'Check in at the Airbnb',n:'Marina Stay, Barlane Rd. ~1 h 45 min from Sringeri via Koppa.',q:'Marina Stay Barlane Road Chikmagalur'},
  {t:'Evening',tt:'Hirekolale Lake',tag:['o','Likely skip'],n:'Sunset is ~6:15 PM and we reach after dark. Elephants on estate roads at night.',q:'Hirekolale Lake',soft:1},
  {t:'20:00',tt:'Dinner in Chikmagalur town',soft:1}]},
 {id:'day25',d:25,dow:'Fri',title:'Mullayanagiri & return',sub:'Mullayanagiri → Bengaluru → overnight bus',
  chips:[['Drive','~320 km including the peak'],['Leave by','12:30 from Chikmagalur, to reach Bengaluru by 18:30–19:30']],
  route:['Chikmagalur','Mullayanagiri','Chikmagalur','Singapura, Bengaluru'],
  items:[
- {t:'04:45',tt:'Wake up',n:'Pack everything and check out.'},
+ {t:'04:45',tt:'Wake up',n:'Pack and check out of Marina Stay. Checkout is by 10 AM.'},
  {t:'05:15',tt:'Drive to Mullayanagiri',tag:['x','Dark · elephants'],n:'Drive slowly; elephants move near the foothills.'},
  {t:'06:00',tt:'Mullayanagiri peak',stay:'~1 h 45 min',n:'Until 07:45. ~500 steps to the top. Sunrise ~6:40.',q:'Mullayanagiri'},
  {t:'08:00',tt:'Seethalayanagiri or Baba Budangiri',stay:'~45 min',n:'One quick stop. Seethalayanagiri is next door; Baba Budangiri is ~45 min away.',q:'Baba Budangiri Chikmagalur'},
@@ -516,7 +516,7 @@ const book=[
  ['bus1','FlixBus to Bengaluru, 21 Dec 8:10 PM, seats 5A–5F','Booked'],
  ['nt','Netravati trek, 23 Dec (2 bookings)','Booked'],
  ['car','Zoomcar Triber automatic, 22–25 Dec','Booked'],
- ['airbnb','Airbnb, Chikmagalur, 22 & 24 Dec','Booked','ask about 3:30 AM exit'],
+ ['airbnb','Airbnb (Marina Stay), 22–25 Dec','Booked','ask about 3:30 AM exit'],
  ['epass','Mullayanagiri e-pass, 25 Dec','Booked']
 ];
 
@@ -538,13 +538,13 @@ const photos={
 };
 const facts={
  day26:[['home','Return bus still to book']],day21:[['bus','Cab 18:45 · Bus 20:10'],['people','All 6, seats 5A–5F']],
- day22:[['clock','6:15 AM to ~9 PM'],['car','~285 km'],['bed','Airbnb, Chikmagalur']],
+ day22:[['clock','6:15 AM to ~9 PM'],['car','~285 km'],['bed','Airbnb (Marina Stay)']],
  day23:[['clock','Up at 3:15 AM, long day',1],['car','~200 km, mostly ghat roads'],['fuel','Fill up before the ghats',1],['bed','Udupi']],
- day24:[['clock','6:15 AM to ~9 PM'],['car','~230 km via Agumbe ghat'],['bed','Airbnb, Chikmagalur']],
+ day24:[['clock','6:15 AM to ~9 PM'],['car','~230 km via Agumbe ghat'],['bed','Airbnb (Marina Stay)']],
  day25:[['car','~320 km'],['clock','Leave Chikmagalur by 12:30',1]]
 };
 const DC={day22:'#b45309',day23:'#15803d',day24:'#6d28d9',day25:'#9f1239'};
-const C=[13.3153,75.7754],BLR=[13.083,77.553];
+const C=[13.3194,75.7717],BLR=[13.083,77.553];
 const STOPS={
  day22:[['Yelahanka, Bengaluru',13.130,77.603,[0,1,5,6]],['Hoysaleswara Temple area, Halebidu',13.213,75.994,[7,8,9]],['Chennakeshava Temple area, Belur',13.1623,75.8606,[10]],['Yagachi Dam',13.180,75.890,[11,12]],['Chikmagalur',...C,[13,14]]],
  day23:[['Chikmagalur',...C,[0]],['Samse · Netravati',13.213,75.236,[1,2,3]],['Annapoorneshwari Temple area',13.263,75.333,[4]],['Kalaseshwara Temple area',13.232,75.354,[5]],['Karkala Gommateshwara area',13.213,74.995,[6]],['Udupi',13.341,74.747,[7,8,9]]],
