@@ -423,14 +423,14 @@ footer .ft{padding-top:6px}
 const days=[
 {id:'day21',d:21,dow:'Mon',title:'Overnight bus',sub:'Overnight bus to Bengaluru',chips:[],items:[
  {t:'18:45',tt:'Cab from LB Nagar to Shamshabad',n:'~25 km, about 30 min with no traffic. Leave by 6:45 PM to allow for the Monday evening rush.'},
- {t:'19:55',tt:'Report at Shamshabad boarding point',n:'In front of Hotel Hyderabad House, opposite Royal Juice.',q:'Hotel Hyderabad House Shamshabad'},
+ {t:'19:55',drive:'From LB Nagar: ~23 km · about 30–45 min',tt:'Report at Shamshabad boarding point',n:'In front of Hotel Hyderabad House, opposite Royal Juice.',q:'Hotel Hyderabad House Shamshabad'},
  {t:'20:10',tt:'FlixBus AC sleeper to Bengaluru',tag:['o','Booked'],n:'All 6 of us, seats 5A to 5F. Arrives Hebbal 06:15.'}]},
 {id:'day22',d:22,dow:'Tue',title:'Halebidu & Belur',sub:'Bengaluru → Halebidu → Belur → Yagachi → Chikmagalur',
  chips:[['Drive','~285 km · Singapura → Hesaraghatta Road → Nelamangala → NH75 west'],['Sleep','Airbnb, Chikmagalur']],
  route:['Yelahanka, Bengaluru','Hoysaleswara Temple, Halebidu','Chennakeshava Temple, Belur','Yagachi Dam, Belur','Chikmagalur'],
  items:[
- {t:'06:15',tt:'Off the bus at Hebbal',n:'Hebbal drop point. ~13 km to the hotel.',q:'Hebbal bus stop Bengaluru'},
- {t:'06:45',tt:'Hotel Park Lane, Kattigenahalli',tag:['b','To book'],n:'Near the BSF bus stop, Yelahanka. Hourly from ₹969. The 3 girls get ready first while the 3 boys go for the car.',q:'Hotel Park Lane Kattigenahalli Yelahanka'},
+ {t:'06:15',drive:'Overnight bus from Shamshabad · about 10 h',tt:'Off the bus at Hebbal',n:'Hebbal drop point. ~13 km to the hotel.',q:'Hebbal bus stop Bengaluru'},
+ {t:'06:45',drive:'From Hebbal: ~12 km · about 20 min',tt:'Hotel Park Lane, Kattigenahalli',stay:'~1.5 hr',tag:['b','To book'],n:'Near the BSF bus stop, Yelahanka. Hourly from ₹969. The 3 girls get ready first while the 3 boys go for the car.',q:'Hotel Park Lane Kattigenahalli Yelahanka'},
  {t:'07:00',tt:'Boys leave to fetch the car',n:'Zoomcar Renault Triber 2024 automatic in Singapura, ~₹12,690 on the 1,068 km plan. ~12 km, 20–25 min.'},
  {t:'07:30',tt:'Boys back with the car',n:'Check tyres, spare wheel and FASTag; walkaround video.'},
  {t:'07:45',tt:'Boys get ready',soft:1},
@@ -469,9 +469,9 @@ const days=[
  {t:'09:00',tt:'Check out',soft:1},
  {t:'09:15',tt:"Malpe & St Mary's Island ferry",stay:'~2.5 hr',n:'Until 11:45. Boats 9 AM–5 PM, ₹350 per adult. Or just Malpe Beach.',q:"St Mary's Island ferry Malpe"},
  {t:'Alt.',tt:'Kaup Beach & lighthouse',tag:['o','Instead of St Mary\'s'],n:"Alternative to St Mary's Island, ~17 km south of Udupi. Climb the lighthouse for the coast view.",q:'Kaup Lighthouse',soft:1},
- {t:'12:00',tt:'Lunch at Gokul Krishna Veg, Udupi',stay:'~1 hr',tag:['x','Veg only'],n:'Pure veg, since Sringeri temple comes after. Try neer dosa and gadbad ice cream.',q:'Gokul Krishna Veg Restaurant Udupi'},
+ {t:'12:00',drive:'From Malpe: ~8 km · about 15 min',tt:'Lunch at Gokul Krishna Veg, Udupi',stay:'~1 hr',tag:['x','Veg only'],n:'Pure veg, since Sringeri temple comes after. Try neer dosa and gadbad ice cream.',q:'Gokul Krishna Veg Restaurant Udupi'},
  {t:'13:30',tt:'Leave for Chikmagalur via Agumbe',n:'~1 h up the ghat.'},
- {t:'14:30',tt:'Agumbe sunset viewpoint',stay:'~30 min',n:'Quick stop as we drive past, for the valley view.',q:'Agumbe sunset point'},
+ {t:'14:30',drive:'From Udupi: ~52 km · about 1 h up the ghat',tt:'Agumbe sunset viewpoint',stay:'~30 min',n:'Quick stop as we drive past, for the valley view.',q:'Agumbe sunset point'},
  {t:'16:00',tt:'Sringeri Sharada Temple',stay:'~1.25 hr',n:'Shut 2–4 PM, so we reach at 4. Until 17:15. Traditional clothes for darshan.',q:'Sringeri Sharada Peetham temple'},
  {t:'19:00',tt:'Check in at the Airbnb',n:'~1 h 45 min from Sringeri via Koppa.'},
  {t:'Evening',tt:'Hirekolale Lake',tag:['o','Likely skip'],n:'Sunset is ~6:15 PM and we reach after dark. Elephants on estate roads at night.',q:'Hirekolale Lake',soft:1},
@@ -485,11 +485,11 @@ const days=[
  {t:'06:00',tt:'Mullayanagiri peak',stay:'~1.75 hr',n:'Until 07:45. ~500 steps to the top. Sunrise ~6:40.',q:'Mullayanagiri'},
  {t:'08:00',tt:'Seethalayanagiri or Baba Budangiri',stay:'~45 min',n:'One quick stop. Seethalayanagiri is next door; Baba Budangiri is ~45 min away.',q:'Baba Budangiri Chikmagalur'},
  {t:'Option',tt:'Jhari (Buttermilk) Falls by local jeep',tag:['o','Instead of Seethalayanagiri'],stay:'~2 hr',n:'No entry fee; jeep ~₹800 per jeep (up to 6). Open 6 AM.',q:'Jhari Falls Chikmagalur',soft:1},
- {t:'10:00',tt:'Late breakfast at Town Canteen',stay:'~45 min',q:'Town Canteen Chikmagalur'},
+ {t:'10:00',drive:'Back to town: ~25 km · about 45 min',tt:'Late breakfast at Town Canteen',stay:'~45 min',q:'Town Canteen Chikmagalur'},
  {t:'11:00',tt:'Optional coffee estate or Coffee Museum',stay:'~1 hr',n:'Museum opens 10 AM; it may close for Christmas. Then fill the tank.'},
  {t:'12:30',tt:'Leave for Bengaluru',n:'~250 km, 5.5–6.5 h with a food and fuel break.'},
- {t:'13:45',tt:'Lunch at A2B, Hassan',stay:'~45 min',n:'On the highway. Veg.',q:'A2B Hassan'},
- {t:'18:30',tt:'Reach Bengaluru, return the car',n:'Singapura, by 7:30 PM.'},
+ {t:'13:45',drive:'From Chikmagalur: ~67 km · about 1 h 15 min',tt:'Lunch at A2B, Hassan',stay:'~45 min',n:'On the highway. Veg.',q:'A2B Hassan'},
+ {t:'18:30',drive:'From Hassan: ~194 km · about 4 h with a snack stop',tt:'Reach Bengaluru, return the car',n:'Singapura, by 7:30 PM.'},
  {t:'Night',at:'21:30',tt:'Overnight bus to Hyderabad',tag:['b','To book'],n:'Departure around 21:30–23:00. Arrive Hyderabad on the morning of Sat 26 Dec.'}]},
 {id:"day26",d:26,dow:"Sat",title:"Back home",chips:[],items:[{t:"Morning",tt:"Arrive in Hyderabad",n:"Time depends on the return bus."}]}
 ];
@@ -692,7 +692,7 @@ ${STOPS[D.id]?`<div class="dmap" data-day="${D.id}"></div>`:''}
 <div class="dbtns">${D.route?`<a class="btn pri" href="${esc(gr(D.route))}" target="_blank" rel="noopener">${ic('route')}Day route in Google Maps</a>`:''}<button type="button" class="btn" data-open="${D.id}">Open all notes</button></div>
 <ul class="dl">${D.items.map((it,i)=>`<li class="it${it.soft?' soft':''}" id="${D.id}-${i}">
 <span class="tm${isT(it.t)?'':' w'}">${esc(it.t)}</span>
-<div>${it.n?`<details><summary>${esc(it.tt)}${tagH(it.tag)}</summary><p>${esc(it.n)}</p></details>`:`<span class="tt">${esc(it.tt)}${tagH(it.tag)}</span>`}${it.stay?`<p class="stay">${ic('clock')}${esc(it.stay)} here</p>`:''}</div>
+<div>${it.n?`<details><summary>${esc(it.tt)}${tagH(it.tag)}</summary><p>${esc(it.n)}</p></details>`:`<span class="tt">${esc(it.tt)}${tagH(it.tag)}</span>`}${it.drive?`<p class="stop-leg">${esc(it.drive)}</p>`:''}${it.stay?`<p class="stay">${ic('clock')}${esc(it.stay)} here</p>`:''}</div>
 ${(sp=>sp?`<button type="button" class="mp" data-show="${D.id}:${i}" aria-label="Stop ${num(sp)}: show on the map"><span class="no" style="--c:${DC[D.id]}">${num(sp)}</span></button>`:it.q?mapA(it.q,it.tt):'<span></span>')(stopFor(D.id,i))}</li>`).join('')}</ul>
 ${(D.chips.length||D.foot)?`<details class="more"><summary>Day details</summary><div class="in">
 ${D.chips.map(c=>`<p><b>${esc(c[0])}:</b> ${esc(c[1])}</p>`).join('')}${D.foot?`<p>${esc(D.foot)}</p>`:''}</div></details>`:''}
