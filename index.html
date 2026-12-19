@@ -341,7 +341,7 @@ footer .ft{padding-top:6px}
 
 <main id="home">
 <div class="wrap">
-<div class="summary-grid"><div>Estimated per person<strong>₹14.5–16.1k</strong><small>Including Airbnb</small></div><div>Departure<strong>21 Dec</strong><small>6:45 PM cab, LB Nagar</small></div></div><div id="quick" class="quick"></div>
+<div class="summary-grid"><div>Estimated per person<strong>₹14.2–15.8k</strong><small>Including Airbnb</small></div><div>Departure<strong>21 Dec</strong><small>6:45 PM cab, LB Nagar</small></div></div><div id="quick" class="quick"></div>
 
 <div class="now" id="now" aria-live="polite">
 <p class="lab"><i></i><span id="nowLab">Trip plan</span></p>
@@ -383,9 +383,9 @@ footer .ft{padding-top:6px}
 <p class="small">Starting prices, all 6 together.</p>
 </div></details>
 
-<details class="more"><summary id="costs">Cost per person <span>~₹14,521–16,091 incl. Airbnb</span></summary><div class="in">
+<details class="more"><summary id="costs">Cost per person <span>~₹14,241–15,761 incl. Airbnb</span></summary><div class="in">
 <table><thead><tr><th>Item</th><th class="r">Per person</th></tr></thead><tbody id="costRows"></tbody></table>
-<p class="small">Estimates for 6. Fuel: ~97 L at 11 km/l and ₹111.68/l (Bengaluru, 18 Dec), up to ₹12,000 for ghat roads. Tolls: ~₹500 for both ways on NH75. Car plan covers 1,068 km, so watch the extra ₹9/km.</p>
+<p class="small">Estimates for 6. Fuel: ~82 L at 13 km/l and ₹111.68/l (Bengaluru, 18 Dec), up to ₹10,000 for ghat roads. Tolls: ~₹500 for both ways on NH75. Car plan covers 1,068 km, so watch the extra ₹9/km.</p>
 </div></details>
 </div></section>
 
@@ -520,7 +520,7 @@ const book=[
  ['epass','Mullayanagiri e-pass, 25 Dec','Booked']
 ];
 
-const costs=[['FlixBus to Bengaluru','₹1,079'],['Bus back (estimate)','~₹1,600–1,800'],['Car, Triber automatic','₹2,115'],['Fuel, ~1,070 km (est.)','~₹1,810–2,000'],['Tolls (est.)','~₹85'],['Netravati permit','₹500'],['Mullayanagiri pass','~₹20'],['Udupi stay','₹450–1,300'],['Hotel Park Lane','₹160–325'],['Samse bath stop','₹85–250'],["St Mary's ferry (optional)",'₹350'],['Food, ₹1,000 a day × 4','₹4,000'],['Airbnb (₹13,600 ÷ 6)','₹2,267']];
+const costs=[['FlixBus to Bengaluru','₹1,079'],['Bus back (estimate)','~₹1,600–1,800'],['Car, Triber automatic','₹2,115'],['Fuel, ~1,070 km (est.)','~₹1,530–1,670'],['Tolls (est.)','~₹85'],['Netravati permit','₹500'],['Mullayanagiri pass','~₹20'],['Udupi stay','₹450–1,300'],['Hotel Park Lane','₹160–325'],['Samse bath stop','₹85–250'],["St Mary's ferry (optional)",'₹350'],['Food, ₹1,000 a day × 4','₹4,000'],['Airbnb (₹13,600 ÷ 6)','₹2,267']];
 
 const tips=["Temple later that day? Eat veg before it. Non-veg only after the last temple.",
 "Elephants near Mullayanagiri: no estate roads at night.",
@@ -706,7 +706,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-show],[dat
  if(b.dataset.open){const sec=document.getElementById(b.dataset.open),ds=[...sec.querySelectorAll('.dl details')],open=ds.some(d=>!d.open);ds.forEach(d=>d.open=open);b.textContent=open?'Close all notes':'Open all notes';return}
  const [day,i]=b.dataset.show.split(':'),p=stopFor(day,+i),M=mapsList.find(m=>m.host.parentElement.dataset.day===day);if(!M||!p)return;M.mv.scrollIntoView({block:'center'});M.select(p)});
 document.getElementById('extraList').innerHTML=extras.map(e=>`<li${e[0]==='Skip'?' class="sk"':''}><div><small>${esc(e[0])}</small><b>${esc(e[1])}</b><p>${esc(e[2])}</p></div>${e[3]?mapA(e[3],e[1]):''}</li>`).join('');
-document.getElementById('costRows').innerHTML=costs.map(c=>`<tr><td>${esc(c[0])}</td><td class="r">${esc(c[1])}</td></tr>`).join('')+`<tr class="tot"><td>Total, including Airbnb</td><td class="r">₹14,521–16,091</td></tr>`;
+document.getElementById('costRows').innerHTML=costs.map(c=>`<tr><td>${esc(c[0])}</td><td class="r">${esc(c[1])}</td></tr>`).join('')+`<tr class="tot"><td>Total, including Airbnb</td><td class="r">₹14,241–15,761</td></tr>`;
 document.getElementById('tipList').innerHTML=tips.map(t=>`<li>${ic('alert')}<span>${esc(t)}</span></li>`).join('');
 document.getElementById('credits').innerHTML='Road lines, distances and drive times: © OpenStreetMap contributors (ODbL), routed with OSRM. Photos and map from Wikimedia Commons, resized and cropped: '+credits.map(c=>`${esc(c[0])} by ${esc(c[1])}, <a href="https://commons.wikimedia.org/wiki/${c[3]}" target="_blank" rel="noopener">${esc(c[2])}</a>`).join('; ')+'.';
 
