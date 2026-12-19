@@ -90,8 +90,8 @@ function render(key,day){const p=P[key];cur=key;const ph=p.photo&&PHOTOS[p.photo
  if(!p.items.length&&p.extra)addTag(p.extra.e[0]==='Skip'?'Not scheduled':'Extra place · optional');
  else if(!p.items.length&&p.optional)addTag(p.optional===2?'Not in current itinerary':'Optional');
  if(tags.children.length)body.append(tags);
- const desc=p.desc||(p.items[0]&&p.items[0].it.n)||'';if(desc)body.append(el('p','pd-desc',desc));
- if(ref){const lg=legFor(ref.day,ref.i);if(lg)body.append(el('p','pd-leg',lg))}
+ const r0=ref||p.items[0];const desc=p.desc||(r0&&r0.it.n)||'';if(desc)body.append(el('p','pd-desc',desc));
+ if(ref){const lg=ref.it.drive||legFor(ref.day,ref.i);if(lg)body.append(el('p','pd-leg',lg));if(ref.it.stay)body.append(el('p','pd-leg','Time here: '+ref.it.stay))}
  if(p.items.length>1){const ul=el('ul','pd-when');p.items.filter(x=>x!==ref).forEach(x=>{const D=dayOfId(x.day);ul.append(el('li','','Also here: '+D.dow+' '+D.d+' Dec · '+timeTxt(x.it.t)))});body.append(ul)}
  if(key==='baba'&&P.seethala){const alt=el('button','pd-alt','Also an option: Seethalayanagiri ›');alt.type='button';alt.dataset.place='seethala';body.append(alt)}
  if(key==='seethala'&&P.baba){const alt=el('button','pd-alt','Or Baba Budangiri ›');alt.type='button';alt.dataset.place='baba';body.append(alt)}
