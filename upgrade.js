@@ -159,7 +159,8 @@ const title=el('div','smap-title');shell.append(canvas,open,close,title);if(tabs
 const legend=overview?null:el('ol','smap-legend');if(legend)host.append(legend);
 let M=null,active=overview?'all':ds[0],bounds=[];const layer=window.L?L.layerGroup():null;
 const pinIcon=(label,color)=>L.divIcon({className:'trip-pin-wrap',html:`<span class="trip-pin" style="--pin:${color}"><b>${label}</b></span>`,iconSize:[28,34],iconAnchor:[14,33],popupAnchor:[0,-30],tooltipAnchor:[12,-20]});
-const fit=()=>{if(!M)return;M.invalidateSize();if(bounds.length)M.fitBounds(bounds,{padding:[30,30],maxZoom:13})};
+const focus=b=>{if(overview||b.length<3)return b;const md=a=>a.slice().sort((x,y)=>x-y)[a.length>>1],c=[md(b.map(x=>x[0])),md(b.map(x=>x[1]))],near=b.filter(x=>Math.hypot((x[0]-c[0])*111,(x[1]-c[1])*108)<80);return near.length>=2?near:b};
+const fit=()=>{if(!M)return;M.invalidateSize();const f=focus(bounds);if(f.length)M.fitBounds(f,{padding:[36,36],maxZoom:12})};
 function draw(){if(!M)return;layer.clearLayers();bounds=[];const sel=active==='all'?ds:[active],seen=new Set();if(legend)legend.replaceChildren();
 for(const d of sel){const line=RT[d]?.p?.trim().split(/\s+/).map(t=>{const [x,y]=t.split(',').map(Number);return [IMG.b[0]-y/IMG.h*(IMG.b[0]-IMG.b[1]),IMG.b[2]+x/IMG.w*(IMG.b[3]-IMG.b[2])]});if(line?.length)L.polyline(line,{color:DC[d],weight:3,opacity:.7,interactive:false}).addTo(layer);
 for(const p of allStops.filter(p=>p.day===d)){const key=p.la.toFixed(3)+','+p.lo.toFixed(3);if(seen.has(key))continue;seen.add(key);const n=num(p),name=nm(p.name);

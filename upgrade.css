@@ -93,3 +93,6 @@ body[data-tab=book] #book .cost-box{display:none!important}
 body[data-tab]:not([data-tab=home]) main{padding-top:max(18px,env(safe-area-inset-top))}
 .pack-h{grid-column:1/-1;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:16px 0 4px}
 .pack-h:first-child{margin-top:4px}
+#plan h2{display:none}#plan{padding-top:0!important}
+body[data-tab]:not([data-tab=home]) #themeToggle{display:none}
+#dateTabs{gap:4px}#dateTabs button{min-width:0}
